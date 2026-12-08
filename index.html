@@ -42,6 +42,8 @@ body {
   border-radius: 26px;
   border: 1px solid var(--border);
   backdrop-filter: blur(6px);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .btn {
   padding: 7px 14px;
@@ -149,9 +151,10 @@ body {
 <div id="map"></div>
 
 <div class="topbar">
+  <button class="btn cat-btn active" data-cat="restaurants">🍽️ 餐廳</button>
+  <button class="btn cat-btn" data-cat="onsen">♨️ 溫泉</button>
   <button class="btn" id="btnNearby" title="搜尋附近">🔍 搜尋附近</button>
   <button class="btn" id="btnDetect" title="偵測我的位置">📍 偵測位置</button>
-  <button class="btn active" id="btnMenu" title="選單">MENU</button>
 </div>
 
 <div class="hint" id="hint">距離：-- m</div>
@@ -168,7 +171,7 @@ body {
       <h2 id="dName">未命名餐廳</h2>
       <p id="dAddress">地址：—</p>
       <p id="dHours">營業時間：—</p>
-      <p id="dCuisine">類型：—</p>
+      <p id="dExtra">類型：—</p>
       <div class="meta">
         <div><b>推薦：</b> <span id="dRecommend">—</span></div>
         <div><b>來源：</b> <span id="dSource">OpenStreetMap</span></div>
@@ -206,6 +209,12 @@ let userMarker = null;
 let accuracyCircle = null;
 let currentFeature = null;
 let userLatLng = null;
+let currentCat = 'restaurants';
+
+const CAT_LABELS = {
+  restaurants: '🍽️ 餐廳',
+  onsen: '♨️ 溫泉'
+};
 
 const hint = document.getElementById('hint');
 const empty = document.getElementById('empty');
@@ -213,14 +222,23 @@ const drawer = document.getElementById('drawer');
 const dName = document.getElementById('dName');
 const dAddress = document.getElementById('dAddress');
 const dHours = document.getElementById('dHours');
-const dCuisine = document.getElementById('dCuisine');
+const dExtra = document.getElementById('dExtra');
 const dRecommend = document.getElementById('dRecommend');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
 
-async function loadPoi() {
+async function loadPoi(cat) {
+  currentCat = cat;
+  // 更新按鈕 active 狀態
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+
+  const filename = cat === 'restaurants' ? 'restaurants' : 'onsen';
+  const url = `data/${filename}/niseko.json`;
+
   try {
-    const res = await fetch('data/restaurants/niseko.json');
+    const res = await fetch(url);
     if (!res.ok) throw new Error('無資料');
     const data = await res.json();
     renderMarkers(data);
@@ -256,11 +274,24 @@ function openDrawer(f) {
   currentFeature = f;
   const c = f.geometry.coordinates;
   const p = f.properties || {};
-  dName.textContent = p.name || '未命名餐廳';
+
+  const isOnsen = currentCat === 'onsen';
+
+  dName.textContent = p.name || '未命名';
   dAddress.textContent = '地址：' + (p.address || '—');
   dHours.textContent = '營業時間：' + (p.hours || '—');
-  dCuisine.textContent = '類型：' + (p.cuisine || '—');
-  dRecommend.textContent = p.recommend || '—';
+
+  if (isOnsen) {
+    dExtra.textContent = '類型：溫泉';
+    dRecommend.style.display = 'none';
+    dRecommend.parentElement.style.display = 'none';
+  } else {
+    dExtra.textContent = '類型：' + (p.cuisine || '—');
+    dRecommend.textContent = p.recommend || '—';
+    dRecommend.style.display = '';
+    dRecommend.parentElement.style.display = '';
+  }
+
   dSource.textContent = p.sourceUrl ? 'OpenStreetMap' : '示範數據';
 
   if (userLatLng) {
@@ -286,6 +317,15 @@ drawer.addEventListener('click', (e) => {
   if (e.target.id === 'drawer') closeDrawer();
 });
 map.on('click', closeDrawer);
+
+// 類別切換
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+    closeDrawer();
+    loadPoi(cat);
+  });
+});
 
 // 偵測位置
 document.getElementById('btnDetect').addEventListener('click', () => {
@@ -331,7 +371,7 @@ document.getElementById('btnNearby').addEventListener('click', () => {
   map.flyTo(center, 14);
 });
 
-loadPoi();
+loadPoi(currentCat);
 </script>
 </body>
 </html>
