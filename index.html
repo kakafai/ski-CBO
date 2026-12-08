@@ -78,22 +78,23 @@ body {
   text-align: right;
 }
 
-/* 底部詳情窗格 */
+/* 左側詳情面板 */
 .drawer {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
-  right: 0;
-  height: 52%;
+  bottom: 0;
+  width: 380px;
   background: var(--card);
-  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   z-index: 50;
-  transform: translateY(100%);
+  transform: translateX(-100%);
   transition: transform 0.28s ease;
   display: flex;
   flex-direction: column;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.3);
 }
-.drawer.open { transform: translateY(0); }
+.drawer.open { transform: translateX(0); }
 .drawer.handle {
   padding: 12px 16px;
   border-bottom: 1px solid var(--border);
@@ -119,14 +120,14 @@ body {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 /* 照片區 */
 .photo-wrap {
   width: 100%;
-  height: 160px;
-  border-radius: 12px;
+  height: 150px;
+  border-radius: 10px;
   overflow: hidden;
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   border: 1px solid var(--border);
@@ -134,7 +135,7 @@ body {
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 .photo-wrap img {
   width: 100%;
@@ -146,24 +147,24 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
-.photo-placeholder svg { width: 48px; height: 48px; color: var(--muted); }
+.photo-placeholder svg { width: 40px; height: 40px; color: var(--muted); }
 
 /* 資訊區 */
 .info-wrap { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-.name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .name-row h2 {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   margin: 0;
   color: var(--accent);
   font-weight: 700;
   line-height: 1.2;
 }
 .category-badge {
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 14px;
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   color: var(--muted);
   background: #0f172a;
@@ -177,7 +178,7 @@ body {
   font-size: 0.9rem;
   margin-top: 2px;
 }
-.field-text { flex: 1; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.field-text { flex: 1; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
 .field-text b { color: var(--text); }
 .field-text a { color: var(--accent); text-decoration: none; }
 .field-text a:hover { text-decoration: underline; }
@@ -185,20 +186,20 @@ body {
 .divider { height: 1px; background: var(--border); margin: 4px 0; }
 
 .distance-row {
-  margin-top: 8px;
-  padding-top: 10px;
+  margin-top: 6px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .distance {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--accent);
   font-weight: 600;
 }
 .osm-link {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--muted);
   text-decoration: underline;
 }
@@ -208,12 +209,12 @@ body {
 .tags-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 5px;
+  margin-top: 5px;
 }
 .tag {
-  font-size: 0.7rem;
-  padding: 2px 8px;
+  font-size: 0.68rem;
+  padding: 2px 7px;
   border-radius: 10px;
   border: 1px solid var(--border);
   color: var(--muted);
@@ -251,6 +252,12 @@ body {
   font-weight: 700;
   border: 2px solid #fff;
   box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* 行動裝置：左側面板佔更多寬度 */
+@media (max-width: 768px) {
+  .drawer { width: 85vw; max-width: 340px; }
+  .topbar { left: 50%; transform: translateX(-50%); }
 }
 </style>
 </head>
@@ -421,16 +428,15 @@ function openDrawer(f) {
   currentFeature = f;
   const c = f.geometry.coordinates;
   const p = f.properties || {};
+  const tags = p.tags || {};
 
   dName.textContent = p.name || '未命名';
   dCategory.textContent = CAT_LABELS[currentCat] || p.category || '未知';
   dAddress.textContent = (p.address || '—');
   dHours.textContent = (p.hours || '—');
 
-  // 從 tags 中讀取電話、網站等欄位（OSM 數據結構）
-  const tags = p.tags || {};
+  // 電話、網站從 tags 讀取（OSM 數據結構）
   dPhone.textContent = (tags.phone || '—');
-
   const website = tags.website || p.sourceUrl || '';
   if (website && website.startsWith('http')) {
     dWebsite.innerHTML = `<a href="${website}" target="_blank">${website.replace(/^https?:\/\//, '')}</a>`;
@@ -438,7 +444,7 @@ function openDrawer(f) {
     dWebsite.textContent = '—';
   }
 
-  // 顯示類別細節（tags 中的 shop/tourism/amenity/cuisine 等）
+  // 類別細節標籤
   const detailTags = [];
   if (tags.shop) detailTags.push('店舖：' + tags.shop);
   if (tags.tourism) detailTags.push('景點：' + tags.tourism);
@@ -468,7 +474,6 @@ function openDrawer(f) {
 
   dSource.textContent = p.source ? p.source : 'OpenStreetMap (ODbL)';
 
-  // OSM 連結
   const osmUrl = p.sourceUrl || '';
   if (osmUrl && osmUrl.includes('openstreetmap.org')) {
     dOsmLink.href = osmUrl;
