@@ -132,37 +132,6 @@ body {
 .cat-chip.active { background: var(--accent); color: #fff; }
 .cat-chip:hover:not(.active) { background: #e8edf5; color: var(--accent); }
 
-/* 細分類 filter（餐廳用） */
-.sub-bar {
-  position: absolute;
-  bottom: 76px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 5px;
-  z-index: 100;
-  background: var(--card);
-  padding: 6px 8px;
-  border-radius: 22px;
-  border: 1px solid var(--border);
-  box-shadow: 0 3px 12px rgba(0,0,0,0.14);
-  max-width: calc(100vw - 24px);
-  overflow-x: auto;
-}
-.sub-chip {
-  padding: 5px 12px;
-  border: none;
-  background: #f3f4f6;
-  color: var(--muted);
-  border-radius: 16px;
-  font-size: 0.76rem;
-  cursor: pointer;
-  white-space: nowrap;
-  font-weight: 600;
-}
-.sub-chip.active { background: var(--text); color: #fff; }
-.sub-chip:hover:not(.active) { color: var(--accent); }
-
 /* 距離提示 */
 .hint {
   position: absolute;
@@ -399,19 +368,6 @@ body.z15 .pin-label { display: block; }
   <button class="cat-chip" data-cat="shopping">🛍️ 購物</button>
 </div>
 
-<div class="sub-bar" id="subBar" style="display:none;">
-  <button class="sub-chip active" data-sub="featured">⭐ 必食</button>
-  <button class="sub-chip" data-sub="all">全部</button>
-  <button class="sub-chip" data-sub="japanese">🍱 日式</button>
-  <button class="sub-chip" data-sub="cafe">☕ 咖啡</button>
-  <button class="sub-chip" data-sub="noodles">🍜 拉麵·麵</button>
-  <button class="sub-chip" data-sub="sushi">🍣 壽司·海鮮</button>
-  <button class="sub-chip" data-sub="western">🍕 西式</button>
-  <button class="sub-chip" data-sub="asian">🥟 亞洲料理</button>
-  <button class="sub-chip" data-sub="bar">🍺 酒吧</button>
-  <button class="sub-chip" data-sub="fastfood">🍔 快餐</button>
-</div>
-
 <div class="hint" id="hint">距離：-- m</div>
 
 <div class="empty-state" id="empty" style="display:none;">載入中…</div>
@@ -509,7 +465,6 @@ const REGIONS = {
 };
 let currentRegion = 'niseko';
 let currentCat = 'restaurants';
-let subFilter = 'featured';
 let cachedData = null;
 
 // ⭐ 必食推介（來源：fuyuski.co 27間指南、hokkaido.world-tours 美食地圖、
@@ -554,26 +509,6 @@ const FEATURED = [
 const FEATURED_MAP = {};
 FEATURED.forEach(f => f.n.forEach(n => { FEATURED_MAP[n] = f.note; }));
 
-// 餐廳細分類過濾（跟 OSM tags）
-function matchSub(p) {
-  if (subFilter === 'all') return true;
-  if (subFilter === 'featured') return !!FEATURED_MAP[p.name];
-  const t = p.tags || {};
-  const am = t.amenity || '';
-  const cu = String(t.cuisine || '').toLowerCase();
-  switch (subFilter) {
-    case 'japanese':  return /japanese|local|regional|curry|soba|unagi|tonkatsu|yakitori|donburi|焼/.test(cu);
-    case 'cafe':      return am === 'cafe' || /coffee|cafe/.test(cu);
-    case 'noodles':   return /ramen|noodles|soba|udon/.test(cu);
-    case 'sushi':     return /sushi|seafood/.test(cu);
-    case 'western':   return /pizza|pasta|italian|burger|steak|german|barbecue|fish_and_chips|friture|tapas|international/.test(cu);
-    case 'asian':     return /chinese|asian|korean|indian|nepal|hotpot|thai|vietnamese/.test(cu);
-    case 'bar':       return am === 'bar' || am === 'pub';
-    case 'fastfood':  return am === 'fast_food' || /burger/.test(cu);
-    default:          return true;
-  }
-}
-
 const CAT_META = {
   restaurants: { icon: '🍽️', label: '餐廳' },
   onsen:       { icon: '♨️', label: '溫泉' },
@@ -605,18 +540,10 @@ function updateZoomClass() {
 map.on('zoomend', updateZoomClass);
 
 async function loadPoi(cat) {
-  const catChanged = cat !== currentCat;
   currentCat = cat;
-  if (catChanged) {
-    subFilter = (cat === 'restaurants') ? 'featured' : 'all';
-    document.querySelectorAll('.sub-chip').forEach(b => {
-      b.classList.toggle('active', b.dataset.sub === subFilter);
-    });
-  }
   document.querySelectorAll('.cat-chip').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
-  document.getElementById('subBar').style.display = (cat === 'restaurants') ? 'flex' : 'none';
 
   const meta = CAT_META[cat] || {};
   empty.textContent = '載入' + (meta.label || '') + '中…';
@@ -646,8 +573,9 @@ function escapeHtml(s) {
 function renderMarkers(data) {
   markersLayer.clearLayers();
   let features = data.features || [];
-  if (currentCat === 'restaurants' && subFilter !== 'all') {
-    features = features.filter(f => matchSub(f.properties || {}));
+  // 餐廳淨係顯示 ⭐ 必食名單
+  if (currentCat === 'restaurants') {
+    features = features.filter(f => !!FEATURED_MAP[(f.properties || {}).name]);
   }
   const meta = CAT_META[currentCat] || { icon: '📍' };
   features.forEach(f => {
@@ -785,23 +713,11 @@ map.on('click', (e) => {
 
 // 類別切換
 document.querySelectorAll('.cat-chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const cat = btn.dataset.cat;
-    closeDrawer();
-    loadPoi(cat);
-  });
+btn.addEventListener('click', () => {
+  const cat = btn.dataset.cat;
+  closeDrawer();
+  loadPoi(cat);
 });
-
-// 細分類切換（餐廳）
-document.querySelectorAll('.sub-chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    subFilter = btn.dataset.sub;
-    document.querySelectorAll('.sub-chip').forEach(b => {
-      b.classList.toggle('active', b === btn);
-    });
-    closeDrawer();
-    if (cachedData) renderMarkers(cachedData);
-  });
 });
 
 // 地區切換
