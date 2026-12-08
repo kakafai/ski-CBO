@@ -28,12 +28,11 @@ body {
 }
 #map { z-index: 1; }
 
-/* 頂部地區按鈕群 */
+/* 右上角地區切換 */
 .region-tabs {
   position: absolute;
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 12px;
   display: flex;
   gap: 6px;
   z-index: 100;
@@ -42,9 +41,6 @@ body {
   border-radius: 26px;
   border: 1px solid var(--border);
   backdrop-filter: blur(6px);
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  justify-content: center;
 }
 .region-btn {
   padding: 5px 12px;
@@ -63,7 +59,7 @@ body {
 .region-btn:hover { border-color: var(--accent); }
 
 /* 底部分類按鈕群 - 一行過 */
-.topbar {
+.bottom-bar {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -99,7 +95,7 @@ body {
 .hint {
   position: absolute;
   top: 12px;
-  right: 12px;
+  left: 12px;
   z-index: 100;
   background: rgba(0,0,0,0.6);
   padding: 8px 12px;
@@ -117,7 +113,7 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  bottom: 60px;  /* 避開底部按鈕條 */
+  bottom: 70px;  /* 避開底部按鈕條 */
   width: 380px;
   background: var(--card);
   border-right: 1px solid var(--border);
@@ -288,10 +284,8 @@ body {
   box-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
-/* 行動裝置：左側面板佔更多寬度 */
 @media (max-width: 768px) {
   .drawer { width: 85vw; max-width: 340px; }
-  .topbar { left: 50%; transform: translateX(-50%); }
 }
 </style>
 </head>
@@ -306,6 +300,8 @@ body {
   <button class="region-btn" data-region="rusutsu">🏔️ Rusutsu</button>
   <button class="region-btn" data-region="teine">🏔️ Teine</button>
 </div>
+
+<div class="bottom-bar">
   <button class="btn cat-btn active" data-cat="restaurants">🍽️ 餐廳</button>
   <button class="btn cat-btn" data-cat="onsen">♨️ 溫泉</button>
   <button class="btn cat-btn" data-cat="viewspots">📍 觀景點</button>
@@ -406,7 +402,6 @@ const REGIONS = {
   rusutsu:  { center: [42.7071, 140.8311], zoom: 13, label: 'Rusutsu' },
   teine:    { center: [43.0630, 141.2197], zoom: 13, label: 'Teine' }
 };
-
 let currentRegion = 'niseko';
 let currentCat = 'restaurants';
 
