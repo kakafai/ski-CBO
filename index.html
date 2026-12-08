@@ -186,6 +186,12 @@ const NISEKO_CENTER = [42.8096, 140.7127];
 const map = L.map('map', {
   zoomControl: true,
   zoom: 15,
+  minZoom: 12,
+  maxBounds: [
+    [42.55, 140.45],  // 西南角
+    [43.05, 141.15]   // 東北角
+  ],
+  maxBoundsViscosity: 1.0,
   center: NISEKO_CENTER
 });
 
