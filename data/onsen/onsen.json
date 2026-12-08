@@ -1,0 +1,308 @@
+{
+ "type": "FeatureCollection",
+ "name": "niseko-kutchan-onsen",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.68528,
+     42.808324
+    ]
+   },
+   "properties": {
+    "name": "ニセコ駅前温泉;綺羅乃湯",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/2047539959",
+    "osmType": "node",
+    "osmId": 2047539959,
+    "tags": {
+     "amenity": "public_bath"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.634702,
+     42.843738
+    ]
+   },
+   "properties": {
+    "name": "ゆうごろうてい",
+    "nameEn": "Yugokorotei",
+    "category": "onsen",
+    "address": "048-1511",
+    "sourceUrl": "https://www.openstreetmap.org/node/2052520871",
+    "osmType": "node",
+    "osmId": 2052520871,
+    "tags": {
+     "amenity": "public_bath",
+     "phone": "+81 136 58 2500"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.637472,
+     42.873851
+    ]
+   },
+   "properties": {
+    "name": "ニセコ五色温泉旅館",
+    "nameEn": "Niseko Goshiki Onsen ryokan",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/2178131580",
+    "osmType": "node",
+    "osmId": 2178131580,
+    "tags": {
+     "amenity": "public_bath",
+     "website": "https://goshiki-onsen.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.547472,
+     42.882063
+    ]
+   },
+   "properties": {
+    "name": "Niimi Onsen",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/4671876091",
+    "osmType": "node",
+    "osmId": 4671876091,
+    "tags": {
+     "amenity": "public_bath",
+     "tourism": "hotel"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.59843,
+     42.869471
+    ]
+   },
+   "properties": {
+    "name": "Yukichichibu Onsen",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/5319569012",
+    "osmType": "node",
+    "osmId": 5319569012,
+    "tags": {
+     "amenity": "public_bath",
+     "phone": "(0136) 58-2328"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.636117,
+     42.873664
+    ]
+   },
+   "properties": {
+    "name": "ニセコ五色温泉別館",
+    "nameEn": "niseko goshiki onsen bekkan",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/6339257630",
+    "osmType": "node",
+    "osmId": 6339257630,
+    "tags": {
+     "tourism": "hotel",
+     "website": "https://goshiki-onsen.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.777656,
+     42.765132
+    ]
+   },
+   "properties": {
+    "name": "真狩村温泉保養センター;まっかり温泉",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/6526897365",
+    "osmType": "node",
+    "osmId": 6526897365,
+    "tags": {
+     "amenity": "public_bath"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.598371,
+     42.869577
+    ]
+   },
+   "properties": {
+    "name": "交流促進センター;雪秩父",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/6527118853",
+    "osmType": "node",
+    "osmId": 6527118853,
+    "tags": {
+     "amenity": "public_bath"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.641573,
+     42.849934
+    ]
+   },
+   "properties": {
+    "name": "いこいの湯宿　いろは",
+    "nameEn": "Ikoino Yuyado Iroha",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/10145291734",
+    "osmType": "node",
+    "osmId": 10145291734,
+    "tags": {
+     "amenity": "public_bath",
+     "operator": "Hokkaido Chuo Bus Co., Ltd."
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.622849,
+     42.840888
+    ]
+   },
+   "properties": {
+    "name": "Mixed Outdoor Onsen",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/13908469301",
+    "osmType": "node",
+    "osmId": 13908469301,
+    "tags": {
+     "amenity": "public_bath"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.597612,
+     42.797786
+    ]
+   },
+   "properties": {
+    "name": "交流促進センター幽泉閣",
+    "category": "onsen",
+    "sourceUrl": "https://www.openstreetmap.org/node/14060886650",
+    "osmType": "node",
+    "osmId": 14060886650,
+    "tags": {
+     "amenity": "public_bath"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.641529,
+     42.849975
+    ]
+   },
+   "properties": {
+    "name": "Ikoi no Yujuku Iroha",
+    "nameEn": "Ikoi no Yujuku Iroha",
+    "category": "onsen",
+    "address": "Hokkaido Abuta-gun Niseko Town Niseko 477",
+    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
+    "description": "Surrounded by nature throughout the four seasons...\r\nEnjoy a blissful moment in the open-air bath where you can relax while feeling the seasons.",
+    "categoriesRaw": [
+     "ONSEN"
+    ],
+    "crowdStatus": 0,
+    "updatedAt": "2026-12-06T14:00:14.4773512Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.634568,
+     42.843885
+    ]
+   },
+   "properties": {
+    "name": "Niseko Annupuri Onsen Yushintei",
+    "nameEn": "Niseko Annupuri Onsen Yushintei",
+    "category": "onsen",
+    "address": "438 Niseko, Niseko-cho, Abuta-gun, Hokkaido",
+    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
+    "description": "The abundant spring water that gushes from Niseko Nanrei is 49°C.\r\nThis is a free-flowing hot spring that uses no water, chlorine, or circulation systems for the abundant source water.\r\nAt the end of the gentle slope leading to the open-air bath, the water melts richly and smoothly.\r\nYou can truly feel the power of pure natural hot spring water.",
+    "categoriesRaw": [
+     "ONSEN"
+    ],
+    "crowdStatus": 0,
+    "updatedAt": "2026-07-26T12:47:10.3811276Z"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.685279,
+     42.807963
+    ]
+   },
+   "properties": {
+    "name": "Niseko Station Onsen Kiranoyu",
+    "nameEn": "Niseko Station Onsen Kiranoyu",
+    "category": "onsen",
+    "address": "33 Chuo-dori, Niseko-cho, Abuta-gun, Hokkaido",
+    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
+    "description": "It is a day-trip hot spring facility with excellent access, just a 1-minute walk from JR Niseko Station, and is visited by many tourists in addition to Niseko townspeople.\r\nThe shop in Kiranoyu sells fresh vegetables harvested by farmers in the town that match the season, so please use it with the hot springs.\r\nThere is also a coin laundry on site. We look forward to your visit.\r\n\r\n< Tourism Promo Video> https://www.youtube.com/watch?v=lxqukoeqoCg <Niseko Town Audio Guide> https://www.smartguide.name/niseko-sg/guide/guide_detail.cfm?voice_data_id=3 < Tourism Model Course> https://www.niseko-ta.jp/model-course/article/morning-rafting-course/",
+    "categoriesRaw": [
+     "food",
+     "wi-fi",
+     "ONSEN"
+    ],
+    "crowdStatus": 0,
+    "updatedAt": "2026-07-13T08:27:16.833949Z"
+   }
+  }
+ ]
+}

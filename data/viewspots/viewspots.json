@@ -1,0 +1,464 @@
+{
+ "type": "FeatureCollection",
+ "name": "niseko-kutchan-viewspots",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.801367,
+     42.816541
+    ]
+   },
+   "properties": {
+    "name": "六合目",
+    "nameEn": "6th station",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/1266178968",
+    "osmType": "node",
+    "osmId": 1266178968,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.788554,
+     42.802725
+    ]
+   },
+   "properties": {
+    "name": "南コブ展望台",
+    "nameEn": "South hill viewing platform",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/1266183083",
+    "osmType": "node",
+    "osmId": 1266183083,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.515285,
+     42.899735
+    ]
+   },
+   "properties": {
+    "name": "目国内岳",
+    "nameEn": "Mt. Mekunnai",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/1436109896",
+    "osmType": "node",
+    "osmId": 1436109896,
+    "tags": {
+     "natural": "peak",
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.596813,
+     42.888083
+    ]
+   },
+   "properties": {
+    "name": "チセヌプリ",
+    "nameEn": "Chise Nupuri",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/1436115037",
+    "osmType": "node",
+    "osmId": 1436115037,
+    "tags": {
+     "natural": "peak",
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.618002,
+     42.885194
+    ]
+   },
+   "properties": {
+    "name": "ニトヌプリ",
+    "nameEn": "Nito Nupuri",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/1436115038",
+    "osmType": "node",
+    "osmId": 1436115038,
+    "tags": {
+     "natural": "peak",
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.67944,
+     42.810417
+    ]
+   },
+   "properties": {
+    "name": "Soga forrest park",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/3090715228",
+    "osmType": "node",
+    "osmId": 3090715228,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.767863,
+     42.908041
+    ]
+   },
+   "properties": {
+    "name": "倶知安風土館",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/3210497460",
+    "osmType": "node",
+    "osmId": 3210497460,
+    "tags": {
+     "operator": "Kutchan Council",
+     "tourism": "museum"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.767846,
+     42.906441
+    ]
+   },
+   "properties": {
+    "name": "Shu Ogawara Museum of Art",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/3210497961",
+    "osmType": "node",
+    "osmId": 3210497961,
+    "tags": {
+     "tourism": "museum"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.589737,
+     42.908803
+    ]
+   },
+   "properties": {
+    "name": "神仙沼自然休養林展望台",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/4225437598",
+    "osmType": "node",
+    "osmId": 4225437598,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.739891,
+     42.908735
+    ]
+   },
+   "properties": {
+    "name": "三島さんの芝桜庭園",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/4873115221",
+    "osmType": "node",
+    "osmId": 4873115221,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.740869,
+     42.900724
+    ]
+   },
+   "properties": {
+    "name": "旭ヶ丘多目的広場　ストーンヘンジ",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/5659706170",
+    "osmType": "node",
+    "osmId": 5659706170,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.744582,
+     42.902043
+    ]
+   },
+   "properties": {
+    "name": "機関区とゆかりの転車台",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/5698910253",
+    "osmType": "node",
+    "osmId": 5698910253,
+    "tags": {
+     "tourism": "artwork"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.750403,
+     42.88628
+    ]
+   },
+   "properties": {
+    "name": "魚のレリーフ",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/5828030304",
+    "osmType": "node",
+    "osmId": 5828030304,
+    "tags": {
+     "tourism": "artwork"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752269,
+     42.887465
+    ]
+   },
+   "properties": {
+    "name": "羊蹄山のレリーフ",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/5828030362",
+    "osmType": "node",
+    "osmId": 5828030362,
+    "tags": {
+     "tourism": "artwork"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.699989,
+     42.836444
+    ]
+   },
+   "properties": {
+    "name": "ふるさと眺望点 双子のサクランボの木",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/7930416785",
+    "osmType": "node",
+    "osmId": 7930416785,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.680617,
+     42.812128
+    ]
+   },
+   "properties": {
+    "name": "曽我森林公園",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/10841586792",
+    "osmType": "node",
+    "osmId": 10841586792,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.815351,
+     42.831553
+    ]
+   },
+   "properties": {
+    "name": "八合目",
+    "nameEn": "8th station",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/node/13589528150",
+    "osmType": "node",
+    "osmId": 13589528150,
+    "tags": {
+     "tourism": "viewpoint"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.784098,
+     42.790842
+    ]
+   },
+   "properties": {
+    "name": "羊蹄山自然公園",
+    "nameEn": "Yōtei-zan Nature Park",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/way/429221861",
+    "osmType": "way",
+    "osmId": 429221861,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.80142,
+     42.765405
+    ]
+   },
+   "properties": {
+    "name": "真狩河川敷公園",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/way/615511547",
+    "osmType": "way",
+    "osmId": 615511547,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704396,
+     42.811283
+    ]
+   },
+   "properties": {
+    "name": "有島記念公園",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/way/932263471",
+    "osmType": "way",
+    "osmId": 932263471,
+    "tags": {
+     "leisure": "park",
+     "operator": "ニセコ町"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.70411,
+     42.810424
+    ]
+   },
+   "properties": {
+    "name": "有島記念館",
+    "category": "viewspot",
+    "address": "ニセコ町",
+    "sourceUrl": "https://www.openstreetmap.org/way/1014233172",
+    "osmType": "way",
+    "osmId": 1014233172,
+    "tags": {
+     "addr:city": "ニセコ町",
+     "contact:phone": "+81-136-44-3245",
+     "operator": "ニセコ町",
+     "tourism": "museum",
+     "website": "https://www.town.niseko.lg.jp/arishima_museum"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.477845,
+     42.762616
+    ]
+   },
+   "properties": {
+    "name": "リンリン公園",
+    "nameEn": "Rinrin park",
+    "category": "viewspot",
+    "sourceUrl": "https://www.openstreetmap.org/way/1459986442",
+    "osmType": "way",
+    "osmId": 1459986442,
+    "tags": {
+     "leisure": "park"
+    }
+   }
+  }
+ ]
+}

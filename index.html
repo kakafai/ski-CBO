@@ -204,6 +204,22 @@ body {
 }
 .osm-link:hover { color: var(--accent); }
 
+/* 標籤列 */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: #0f172a;
+}
+
 /* 空狀態 */
 .empty-state {
   position: absolute;
@@ -245,6 +261,8 @@ body {
 <div class="topbar">
   <button class="btn cat-btn active" data-cat="restaurants">🍽️ 餐廳</button>
   <button class="btn cat-btn" data-cat="onsen">♨️ 溫泉</button>
+  <button class="btn cat-btn" data-cat="viewspots">📍 觀景點</button>
+  <button class="btn cat-btn" data-cat="shopping">🛍️ 購物</button>
   <button class="btn" id="btnNearby" title="搜尋附近">🔍 搜尋附近</button>
   <button class="btn" id="btnDetect" title="偵測我的位置">📍 偵測位置</button>
 </div>
@@ -289,9 +307,10 @@ body {
           <span class="field-text" id="dWebsite">網站：—</span>
         </div>
         <div class="field-row">
-          <span class="field-icon">🍽️</span>
+          <span class="field-icon">🏷️</span>
           <span class="field-text" id="dExtra">類型：—</span>
         </div>
+        <div class="tags-row" id="dTags"></div>
         <div class="divider"></div>
         <div class="field-row">
           <span class="field-icon">📊</span>
@@ -312,7 +331,7 @@ body {
 const NISEKO_CENTER = [42.8096, 140.7127];
 const map = L.map('map', {
   zoomControl: true,
-  zoom: 15,
+  zoom: 14,
   minZoom: 12,
   maxBounds: [
     [42.55, 140.45],  // 西南角
@@ -337,7 +356,9 @@ let currentCat = 'restaurants';
 
 const CAT_LABELS = {
   restaurants: '🍽️ 餐廳',
-  onsen: '♨️ 溫泉'
+  onsen: '♨️ 溫泉',
+  viewspots: '📍 觀景點',
+  shopping: '🛍️ 購物'
 };
 
 const hint = document.getElementById('hint');
@@ -350,6 +371,7 @@ const dHours = document.getElementById('dHours');
 const dPhone = document.getElementById('dPhone');
 const dWebsite = document.getElementById('dWebsite');
 const dExtra = document.getElementById('dExtra');
+const dTags = document.getElementById('dTags');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
 const dOsmLink = document.getElementById('dOsmLink');
@@ -360,8 +382,7 @@ async function loadPoi(cat) {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
 
-  const filename = cat === 'restaurants' ? 'restaurants' : 'onsen';
-  const url = `data/${filename}/niseko.json`;
+  const url = `data/${cat}/${cat}.json`;
 
   try {
     const res = await fetch(url);
@@ -401,23 +422,49 @@ function openDrawer(f) {
   const c = f.geometry.coordinates;
   const p = f.properties || {};
 
-  const isOnsen = currentCat === 'onsen';
-
   dName.textContent = p.name || '未命名';
-  dCategory.textContent = isOnsen ? '溫泉' : (p.cuisine ? p.cuisine.split(',')[0] : '餐廳');
+  dCategory.textContent = CAT_LABELS[currentCat] || p.category || '未知';
   dAddress.textContent = (p.address || '—');
   dHours.textContent = (p.hours || '—');
   dPhone.textContent = (p.phone || '—');
 
-  const website = p.sourceUrl || '';
+  const website = p.website || p.sourceUrl || '';
   if (website && website.startsWith('http')) {
-    dWebsite.innerHTML = `<a href="${website}" target="_blank">${website}</a>`;
+    dWebsite.innerHTML = `<a href="${website}" target="_blank">${website.replace(/^https?:\/\//, '')}</a>`;
   } else {
     dWebsite.textContent = '—';
   }
 
-  dExtra.textContent = isOnsen ? '類型：溫泉' : '類型：' + (p.cuisine || '—');
-  dSource.textContent = p.source ? p.source : 'OpenStreetMap';
+  // 顯示類別細節（tags 中的 shop/tourism/amenity 等）
+  const tags = p.tags || {};
+  const detailTags = [];
+  if (tags.shop) detailTags.push('店舖：' + tags.shop);
+  if (tags.tourism) detailTags.push('景點：' + tags.tourism);
+  if (tags.amenity) detailTags.push('設施：' + tags.amenity);
+  if (tags.cuisine) detailTags.push('料理：' + tags.cuisine);
+  if (tags.natural) detailTags.push('自然：' + tags.natural);
+  if (tags.leisure) detailTags.push('休閒：' + tags.leisure);
+  dExtra.textContent = detailTags.length ? detailTags.join(' · ') : '類型：—';
+
+  // 標籤列
+  dTags.innerHTML = '';
+  const allTags = [];
+  if (tags.shop) allTags.push(tags.shop);
+  if (tags.tourism) allTags.push(tags.tourism);
+  if (tags.amenity) allTags.push(tags.amenity);
+  if (tags.cuisine) allTags.push(tags.cuisine);
+  if (tags.natural) allTags.push(tags.natural);
+  if (tags.leisure) allTags.push(tags.leisure);
+  if (tags.wheelchair) allTags.push('輪椅可達');
+  if (tags.operator) allTags.push('營運：' + tags.operator);
+  allTags.forEach(t => {
+    const el = document.createElement('span');
+    el.className = 'tag';
+    el.textContent = t;
+    dTags.appendChild(el);
+  });
+
+  dSource.textContent = p.source ? p.source : 'OpenStreetMap (ODbL)';
 
   // OSM 連結
   const osmUrl = p.sourceUrl || '';

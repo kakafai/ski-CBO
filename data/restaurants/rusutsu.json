@@ -1,1 +1,0 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[140.83896,42.693615]},"properties":{"name":"未命名餐廳","category":"restaurant","sourceUrl":"https://www.openstreetmap.org/node/3104849290","cuisine":"noodle"}}],"properties":{"resort":"rusutsu","fetchedAt":"2026-12-08 13:07 JST","source":"OpenStreetMap Overpass API"}}

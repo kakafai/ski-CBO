@@ -1,0 +1,2985 @@
+{
+ "type": "FeatureCollection",
+ "name": "niseko-kutchan-shopping",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703414,
+     42.854597
+    ]
+   },
+   "properties": {
+    "name": "ニセコ陶芸倶楽部",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1948591188",
+    "osmType": "node",
+    "osmId": 1948591188,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.706842,
+     42.857307
+    ]
+   },
+   "properties": {
+    "name": "おもしろBOX",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1948647795",
+    "osmType": "node",
+    "osmId": 1948647795,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.678947,
+     42.833228
+    ]
+   },
+   "properties": {
+    "name": "ガラスギャラリー童夢",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1957047179",
+    "osmType": "node",
+    "osmId": 1957047179,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.673132,
+     42.840246
+    ]
+   },
+   "properties": {
+    "name": "THE BICYCLE CORNER",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1957047239",
+    "osmType": "node",
+    "osmId": 1957047239,
+    "tags": {
+     "shop": "bicycle"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.665192,
+     42.828586
+    ]
+   },
+   "properties": {
+    "name": "ニセコチーズ工房",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1957047246",
+    "osmType": "node",
+    "osmId": 1957047246,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.673925,
+     42.837005
+    ]
+   },
+   "properties": {
+    "name": "ニセコ遊youパーク",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1957047288",
+    "osmType": "node",
+    "osmId": 1957047288,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.64575,
+     42.846586
+    ]
+   },
+   "properties": {
+    "name": "Warabe",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/1957047340",
+    "osmType": "node",
+    "osmId": 1957047340,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703424,
+     42.849589
+    ]
+   },
+   "properties": {
+    "name": "La Cave",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039513528",
+    "osmType": "node",
+    "osmId": 2039513528,
+    "tags": {
+     "shop": "wine"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703395,
+     42.849795
+    ]
+   },
+   "properties": {
+    "name": "Galeria Ram",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039513569",
+    "osmType": "node",
+    "osmId": 2039513569,
+    "tags": {
+     "shop": "art"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.707906,
+     42.856016
+    ]
+   },
+   "properties": {
+    "name": "Niseko Spa",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039520314",
+    "osmType": "node",
+    "osmId": 2039520314,
+    "tags": {
+     "shop": "massage"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703063,
+     42.858445
+    ]
+   },
+   "properties": {
+    "name": "Niseko Base Snowsports",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614582",
+    "osmType": "node",
+    "osmId": 2039614582,
+    "tags": {
+     "contact:phone": "+81 136 21 5050",
+     "contact:website": "https://www.nisekobase.com/",
+     "shop": "ski"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704814,
+     42.858811
+    ]
+   },
+   "properties": {
+    "name": "Burton",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614650",
+    "osmType": "node",
+    "osmId": 2039614650,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704921,
+     42.858899
+    ]
+   },
+   "properties": {
+    "name": "Montcler",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614655",
+    "osmType": "node",
+    "osmId": 2039614655,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704583,
+     42.858936
+    ]
+   },
+   "properties": {
+    "name": "Koko Bakery",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614657",
+    "osmType": "node",
+    "osmId": 2039614657,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.70469,
+     42.859029
+    ]
+   },
+   "properties": {
+    "name": "Zaka",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614663",
+    "osmType": "node",
+    "osmId": 2039614663,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704225,
+     42.859205
+    ]
+   },
+   "properties": {
+    "name": "Rhythm Cycle",
+    "nameEn": "リズムサイクル",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614682",
+    "osmType": "node",
+    "osmId": 2039614682,
+    "tags": {
+     "shop": "bicycle"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703576,
+     42.859463
+    ]
+   },
+   "properties": {
+    "name": "Niseko Sports",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614708",
+    "osmType": "node",
+    "osmId": 2039614708,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.701945,
+     42.860367
+    ]
+   },
+   "properties": {
+    "name": "Hermosa Angel No.2",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614798",
+    "osmType": "node",
+    "osmId": 2039614798,
+    "tags": {
+     "phone": "+81 136 22 0004",
+     "shop": "massage"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.698544,
+     42.861896
+    ]
+   },
+   "properties": {
+    "name": "Grand Hirafu Ticket Office",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039614929",
+    "osmType": "node",
+    "osmId": 2039614929,
+    "tags": {
+     "shop": "ticket"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704652,
+     42.858326
+    ]
+   },
+   "properties": {
+    "name": "Micks Bar",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039652479",
+    "osmType": "node",
+    "osmId": 2039652479,
+    "tags": {
+     "phone": "+81 136 23 1608",
+     "shop": "alcohol"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.7061,
+     42.859599
+    ]
+   },
+   "properties": {
+    "name": "Niseko Resrt Services",
+    "nameEn": "Niseko Resrt Services",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039652665",
+    "osmType": "node",
+    "osmId": 2039652665,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702656,
+     42.859924
+    ]
+   },
+   "properties": {
+    "name": "Yukara Niseko",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2039652668",
+    "osmType": "node",
+    "osmId": 2039652668,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751966,
+     42.90118
+    ]
+   },
+   "properties": {
+    "name": "TSUTAYA",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2060916072",
+    "osmType": "node",
+    "osmId": 2060916072,
+    "tags": {
+     "shop": "video",
+     "website": "https://tsutaya.tsite.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751198,
+     42.90139
+    ]
+   },
+   "properties": {
+    "name": "Boom Sports",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2060916183",
+    "osmType": "node",
+    "osmId": 2060916183,
+    "tags": {
+     "shop": "ski"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752574,
+     42.903166
+    ]
+   },
+   "properties": {
+    "name": "M Pocket Ishimoto",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2062757784",
+    "osmType": "node",
+    "osmId": 2062757784,
+    "tags": {
+     "shop": "alcohol"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.748127,
+     42.903945
+    ]
+   },
+   "properties": {
+    "name": "セブン-イレブン",
+    "nameEn": "7-Eleven",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/2111921370",
+    "osmType": "node",
+    "osmId": 2111921370,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.750414,
+     42.88902
+    ]
+   },
+   "properties": {
+    "name": "マックスバリュ",
+    "nameEn": "MaxValu",
+    "category": "shopping",
+    "hours": "Mo-Su 08:00-23:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/2111945091",
+    "osmType": "node",
+    "osmId": 2111945091,
+    "tags": {
+     "operator": "ÆON Group",
+     "shop": "supermarket",
+     "website": "http://www.mv-hokkaido.co.jp/shop/kutchan/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.68558,
+     42.8043
+    ]
+   },
+   "properties": {
+    "name": "前田商店",
+    "nameEn": "Maeda",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/3090715806",
+    "osmType": "node",
+    "osmId": 3090715806,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703381,
+     42.862682
+    ]
+   },
+   "properties": {
+    "name": "Delikatesy",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/3268840076",
+    "osmType": "node",
+    "osmId": 3268840076,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.750481,
+     42.889527
+    ]
+   },
+   "properties": {
+    "name": "ダイソー",
+    "nameEn": "Daiso",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/3281987988",
+    "osmType": "node",
+    "osmId": 3281987988,
+    "tags": {
+     "shop": "variety_store"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751199,
+     42.900256
+    ]
+   },
+   "properties": {
+    "name": "エンパイアー",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/3895999599",
+    "osmType": "node",
+    "osmId": 3895999599,
+    "tags": {
+     "shop": "dry_cleaning"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751023,
+     42.900159
+    ]
+   },
+   "properties": {
+    "name": "キャンドゥ",
+    "nameEn": "Can Do",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/3895999628",
+    "osmType": "node",
+    "osmId": 3895999628,
+    "tags": {
+     "shop": "variety_store"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.746095,
+     42.903067
+    ]
+   },
+   "properties": {
+    "name": "ファッション市場 サンキ",
+    "nameEn": "Fashion Market Sanki",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4010399414",
+    "osmType": "node",
+    "osmId": 4010399414,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.746223,
+     42.903255
+    ]
+   },
+   "properties": {
+    "name": "コープ ドラッグ",
+    "nameEn": "COOP Drug",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4010399415",
+    "osmType": "node",
+    "osmId": 4010399415,
+    "tags": {
+     "shop": "medical_supply"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.745961,
+     42.903115
+    ]
+   },
+   "properties": {
+    "name": "喜久屋書店　BOOK JAM K＆S",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4010399416",
+    "osmType": "node",
+    "osmId": 4010399416,
+    "tags": {
+     "shop": "books"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751502,
+     42.894858
+    ]
+   },
+   "properties": {
+    "name": "ツタヤ ゲーム館",
+    "category": "shopping",
+    "address": "国道5号",
+    "sourceUrl": "https://www.openstreetmap.org/node/4100959590",
+    "osmType": "node",
+    "osmId": 4100959590,
+    "tags": {
+     "shop": "toys"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752326,
+     42.895402
+    ]
+   },
+   "properties": {
+    "name": "hair salon KINOSHITA",
+    "category": "shopping",
+    "address": "国道5号",
+    "sourceUrl": "https://www.openstreetmap.org/node/4104026391",
+    "osmType": "node",
+    "osmId": 4104026391,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751747,
+     42.894455
+    ]
+   },
+   "properties": {
+    "name": "au",
+    "category": "shopping",
+    "address": "国道5号",
+    "hours": "Mo-Su 10:00-19:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4104040989",
+    "osmType": "node",
+    "osmId": 4104040989,
+    "tags": {
+     "phone": "0136-21-5615",
+     "shop": "mobile_phone"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751707,
+     42.894215
+    ]
+   },
+   "properties": {
+    "name": "ドコモショップ",
+    "nameEn": "DoCoMo Shop",
+    "category": "shopping",
+    "address": "国道5号",
+    "hours": "Mo-Su 10:00-19:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4104041089",
+    "osmType": "node",
+    "osmId": 4104041089,
+    "tags": {
+     "phone": "0120-680-797",
+     "shop": "mobile_phone"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75119,
+     42.900347
+    ]
+   },
+   "properties": {
+    "name": "ファリーヌ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4106926989",
+    "osmType": "node",
+    "osmId": 4106926989,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.749544,
+     42.898982
+    ]
+   },
+   "properties": {
+    "name": "村上精肉店",
+    "category": "shopping",
+    "hours": "Tu-Su 08:30-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4106935689",
+    "osmType": "node",
+    "osmId": 4106935689,
+    "tags": {
+     "shop": "butcher"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.755278,
+     42.903769
+    ]
+   },
+   "properties": {
+    "name": "ARAI",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109088596",
+    "osmType": "node",
+    "osmId": 4109088596,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753501,
+     42.903621
+    ]
+   },
+   "properties": {
+    "name": "三条市場",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109088598",
+    "osmType": "node",
+    "osmId": 4109088598,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753447,
+     42.90414
+    ]
+   },
+   "properties": {
+    "name": "理容みかみ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109088599",
+    "osmType": "node",
+    "osmId": 4109088599,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.7636,
+     42.903192
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "address": "国道276号",
+    "hours": "Mo-Su 05:00-00:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109088794",
+    "osmType": "node",
+    "osmId": 4109088794,
+    "tags": {
+     "addr:city": "倶知安町",
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753335,
+     42.903782
+    ]
+   },
+   "properties": {
+    "name": "欧風菓子 末武",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109106292",
+    "osmType": "node",
+    "osmId": 4109106292,
+    "tags": {
+     "shop": "confectionery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753084,
+     42.904193
+    ]
+   },
+   "properties": {
+    "name": "みうら菓子舗",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109106293",
+    "osmType": "node",
+    "osmId": 4109106293,
+    "tags": {
+     "shop": "confectionery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.754826,
+     42.903738
+    ]
+   },
+   "properties": {
+    "name": "manon",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109106395",
+    "osmType": "node",
+    "osmId": 4109106395,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.755409,
+     42.90371
+    ]
+   },
+   "properties": {
+    "name": "サン美容室",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109108394",
+    "osmType": "node",
+    "osmId": 4109108394,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.756145,
+     42.904008
+    ]
+   },
+   "properties": {
+    "name": "コインランドリー",
+    "category": "shopping",
+    "hours": "Mo-Su 07:00-22:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109108789",
+    "osmType": "node",
+    "osmId": 4109108789,
+    "tags": {
+     "shop": "dry_cleaning"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.754671,
+     42.904055
+    ]
+   },
+   "properties": {
+    "name": "BEAUTY　BEAU",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109117890",
+    "osmType": "node",
+    "osmId": 4109117890,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.755244,
+     42.904102
+    ]
+   },
+   "properties": {
+    "name": "安藤タイヤ商会",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109119193",
+    "osmType": "node",
+    "osmId": 4109119193,
+    "tags": {
+     "shop": "tyres"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753668,
+     42.90408
+    ]
+   },
+   "properties": {
+    "name": "家具の松塚",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109119195",
+    "osmType": "node",
+    "osmId": 4109119195,
+    "tags": {
+     "shop": "furniture"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752996,
+     42.903608
+    ]
+   },
+   "properties": {
+    "name": "みほ美容室",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109120189",
+    "osmType": "node",
+    "osmId": 4109120189,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753026,
+     42.903195
+    ]
+   },
+   "properties": {
+    "name": "キタフジデンキ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109123189",
+    "osmType": "node",
+    "osmId": 4109123189,
+    "tags": {
+     "shop": "electronics"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753059,
+     42.902996
+    ]
+   },
+   "properties": {
+    "name": "寝装寝具 こまつ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109123190",
+    "osmType": "node",
+    "osmId": 4109123190,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752991,
+     42.902488
+    ]
+   },
+   "properties": {
+    "name": "田中サイクル商会",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109123191",
+    "osmType": "node",
+    "osmId": 4109123191,
+    "tags": {
+     "phone": "0136-22-1298",
+     "shop": "bicycle"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752457,
+     42.902758
+    ]
+   },
+   "properties": {
+    "name": "ヘアークラブ スギモリ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4109123389",
+    "osmType": "node",
+    "osmId": 4109123389,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702579,
+     42.859958
+    ]
+   },
+   "properties": {
+    "name": "Sapporo Drug Store",
+    "category": "shopping",
+    "hours": "Mo-Su 10:00-23:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/4220890238",
+    "osmType": "node",
+    "osmId": 4220890238,
+    "tags": {
+     "shop": "convenience",
+     "website": "https://satudora.jp"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752696,
+     42.898818
+    ]
+   },
+   "properties": {
+    "name": "セブン-イレブン",
+    "nameEn": "7-Eleven",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4548977539",
+    "osmType": "node",
+    "osmId": 4548977539,
+    "tags": {
+     "shop": "convenience",
+     "wheelchair": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.706303,
+     42.860011
+    ]
+   },
+   "properties": {
+    "name": "The North Face Gravity Niseko",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4605266880",
+    "osmType": "node",
+    "osmId": 4605266880,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703378,
+     42.799116
+    ]
+   },
+   "properties": {
+    "name": "ニセコジェラート",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4607623613",
+    "osmType": "node",
+    "osmId": 4607623613,
+    "tags": {
+     "shop": "confectionery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.70455,
+     42.858179
+    ]
+   },
+   "properties": {
+    "name": "Arigato Massage",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/4709826260",
+    "osmType": "node",
+    "osmId": 4709826260,
+    "tags": {
+     "phone": "0136 23 2511",
+     "shop": "massage"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702394,
+     42.799541
+    ]
+   },
+   "properties": {
+    "name": "Michi-no-eki",
+    "nameEn": "Michi-no-eki",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/5136434921",
+    "osmType": "node",
+    "osmId": 5136434921,
+    "tags": {
+     "shop": "greengrocer"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.754393,
+     42.904792
+    ]
+   },
+   "properties": {
+    "name": "ローソン",
+    "nameEn": "Lawson",
+    "category": "shopping",
+    "hours": "Mo-Fr 09:00-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/5417810525",
+    "osmType": "node",
+    "osmId": 5417810525,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.629423,
+     42.84866
+    ]
+   },
+   "properties": {
+    "name": "Winter first",
+    "category": "shopping",
+    "hours": "Mo-Su 08:00-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/5439323913",
+    "osmType": "node",
+    "osmId": 5439323913,
+    "tags": {
+     "amenity": "ski_rental",
+     "phone": "+81136582501",
+     "shop": "sports",
+     "website": "https://winter1st.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.639309,
+     42.842238
+    ]
+   },
+   "properties": {
+    "name": "Niseko mountain",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/5447143213",
+    "osmType": "node",
+    "osmId": 5447143213,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.748027,
+     42.901781
+    ]
+   },
+   "properties": {
+    "name": "Kurapan",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/5450078621",
+    "osmType": "node",
+    "osmId": 5450078621,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.777697,
+     42.882389
+    ]
+   },
+   "properties": {
+    "name": "まる麦工房",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/5826123778",
+    "osmType": "node",
+    "osmId": 5826123778,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752647,
+     42.904111
+    ]
+   },
+   "properties": {
+    "name": "エムポケット倶知安店 (havregryn)",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6123232686",
+    "osmType": "node",
+    "osmId": 6123232686,
+    "tags": {
+     "shop": "supermarket"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.708344,
+     42.861919
+    ]
+   },
+   "properties": {
+    "name": "Niseko Black",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6222202213",
+    "osmType": "node",
+    "osmId": 6222202213,
+    "tags": {
+     "shop": "travel_agency"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.708236,
+     42.862031
+    ]
+   },
+   "properties": {
+    "name": "Japan Ski Experience",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6222202214",
+    "osmType": "node",
+    "osmId": 6222202214,
+    "tags": {
+     "shop": "travel_agency"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702922,
+     42.849795
+    ]
+   },
+   "properties": {
+    "name": "Lupicia Patisserie",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6251019868",
+    "osmType": "node",
+    "osmId": 6251019868,
+    "tags": {
+     "operator": "Lupicia",
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702872,
+     42.849512
+    ]
+   },
+   "properties": {
+    "name": "Lupicia Boutique",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6251019870",
+    "osmType": "node",
+    "osmId": 6251019870,
+    "tags": {
+     "operator": "Lupicia",
+     "shop": "deli"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.723833,
+     42.863977
+    ]
+   },
+   "properties": {
+    "name": "7-Eleven",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6280299661",
+    "osmType": "node",
+    "osmId": 6280299661,
+    "tags": {
+     "shop": "convenience",
+     "website": "https://www.sej.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.706148,
+     42.859
+    ]
+   },
+   "properties": {
+    "name": "Cocoroya",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6280321128",
+    "osmType": "node",
+    "osmId": 6280321128,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.698388,
+     42.861964
+    ]
+   },
+   "properties": {
+    "name": "Grand Hirafu .Base",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6280359941",
+    "osmType": "node",
+    "osmId": 6280359941,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702005,
+     42.799854
+    ]
+   },
+   "properties": {
+    "name": "ようてい 二セコ",
+    "nameEn": "Youtei niseko",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/6919032534",
+    "osmType": "node",
+    "osmId": 6919032534,
+    "tags": {
+     "shop": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.688971,
+     42.803186
+    ]
+   },
+   "properties": {
+    "name": "Cave de Bambou",
+    "category": "shopping",
+    "hours": "Mo, We-Su 10:00-19:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/6919056721",
+    "osmType": "node",
+    "osmId": 6919056721,
+    "tags": {
+     "shop": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703062,
+     42.861002
+    ]
+   },
+   "properties": {
+    "name": "ヤマスポート",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/10006406809",
+    "osmType": "node",
+    "osmId": 10006406809,
+    "tags": {
+     "amenity": "ski_rental",
+     "shop": "rental",
+     "website": "https://www.yamasportniseko.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.70828,
+     42.862348
+    ]
+   },
+   "properties": {
+    "name": "NAC マウンテンギアショップ",
+    "nameEn": "NAC Mountain Gear Shop",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/10121834954",
+    "osmType": "node",
+    "osmId": 10121834954,
+    "tags": {
+     "contact:website": "https://nacadventures.jp/mountain-gear-shop/",
+     "operator": "ニセコアドベンチャーセンター",
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703326,
+     42.862166
+    ]
+   },
+   "properties": {
+    "name": "Spa at HakuVillas by Hermosa",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/10158019072",
+    "osmType": "node",
+    "osmId": 10158019072,
+    "tags": {
+     "shop": "beauty"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.52816,
+     42.807244
+    ]
+   },
+   "properties": {
+    "name": "ローソン",
+    "nameEn": "Lawson",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12075165280",
+    "osmType": "node",
+    "osmId": 12075165280,
+    "tags": {
+     "operator": "ローソン",
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.700144,
+     42.893114
+    ]
+   },
+   "properties": {
+    "name": "NISEKO SPORTS HANAZONO308ストア",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12323101710",
+    "osmType": "node",
+    "osmId": 12323101710,
+    "tags": {
+     "shop": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.723745,
+     42.864021
+    ]
+   },
+   "properties": {
+    "name": "セブン-イレブン",
+    "nameEn": "7-Eleven",
+    "category": "shopping",
+    "hours": "24/7",
+    "sourceUrl": "https://www.openstreetmap.org/node/12564329866",
+    "osmType": "node",
+    "osmId": 12564329866,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.685627,
+     42.808657
+    ]
+   },
+   "properties": {
+    "name": "Flower shop nonno",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12747782601",
+    "osmType": "node",
+    "osmId": 12747782601,
+    "tags": {
+     "shop": "florist"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.686499,
+     42.807419
+    ]
+   },
+   "properties": {
+    "name": "まるわら",
+    "category": "shopping",
+    "hours": "Mo-Su 09:00-21:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/12747807501",
+    "osmType": "node",
+    "osmId": 12747807501,
+    "tags": {
+     "shop": "laundry"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.687992,
+     42.803675
+    ]
+   },
+   "properties": {
+    "name": "さいとう製パン",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12752326001",
+    "osmType": "node",
+    "osmId": 12752326001,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.687017,
+     42.804478
+    ]
+   },
+   "properties": {
+    "name": "Oka",
+    "category": "shopping",
+    "hours": "We-Mo 09:00-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/node/12757030201",
+    "osmType": "node",
+    "osmId": 12757030201,
+    "tags": {
+     "shop": "hairdresser"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.684822,
+     42.804833
+    ]
+   },
+   "properties": {
+    "name": "Fashion Aoba",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12757030301",
+    "osmType": "node",
+    "osmId": 12757030301,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.677764,
+     42.832718
+    ]
+   },
+   "properties": {
+    "name": "#FR2羊蹄",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/12757643607",
+    "osmType": "node",
+    "osmId": 12757643607,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75058,
+     42.875316
+    ]
+   },
+   "properties": {
+    "name": "AGHトヨタ札幌 アンビシャス倶知安",
+    "nameEn": "Toyota",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/node/14225689870",
+    "osmType": "node",
+    "osmId": 14225689870,
+    "tags": {
+     "shop": "car"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.70383,
+     42.851657
+    ]
+   },
+   "properties": {
+    "name": "ゲンテンシティックショールーム",
+    "nameEn": "Gemtem Stick",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/193432936",
+    "osmType": "way",
+    "osmId": 193432936,
+    "tags": {
+     "shop": "gift"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704949,
+     42.859147
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "hours": "Mo-Su 06:30-23:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/193434361",
+    "osmType": "way",
+    "osmId": 193434361,
+    "tags": {
+     "shop": "convenience",
+     "website": "https://seicomart.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702717,
+     42.859538
+    ]
+   },
+   "properties": {
+    "name": "NBS Uptown",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/193442714",
+    "osmType": "way",
+    "osmId": 193442714,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702539,
+     42.862699
+    ]
+   },
+   "properties": {
+    "name": "Toyru",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/193442764",
+    "osmType": "way",
+    "osmId": 193442764,
+    "tags": {
+     "contact:website": "http://www.toyru.com/proshop/proshop_top.html",
+     "phone": "+81 136-21-4055",
+     "shop": "sports",
+     "website": "http://www.toyru.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704752,
+     42.85892
+    ]
+   },
+   "properties": {
+    "name": "Odin Place",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/193442777",
+    "osmType": "way",
+    "osmId": 193442777,
+    "tags": {
+     "shop": "mall"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704439,
+     42.859177
+    ]
+   },
+   "properties": {
+    "name": "Rythym Sports",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/193442781",
+    "osmType": "way",
+    "osmId": 193442781,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.746115,
+     42.903316
+    ]
+   },
+   "properties": {
+    "name": "コープさっぽろ",
+    "nameEn": "Coop Sapporo",
+    "category": "shopping",
+    "address": "北3条西4丁目",
+    "hours": "09:00-21:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/193454947",
+    "osmType": "way",
+    "osmId": 193454947,
+    "tags": {
+     "addr:city": "倶知安町",
+     "phone": "+81 136 23 0123",
+     "shop": "supermarket",
+     "website": "https://www.sapporo.coop/shop/detail.html?no=54"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.691356,
+     42.801926
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/194421848",
+    "osmType": "way",
+    "osmId": 194421848,
+    "tags": {
+     "operator": "セイコーマート",
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.684682,
+     42.808665
+    ]
+   },
+   "properties": {
+    "name": "北海道ライオンアドベンチャー",
+    "nameEn": "Hokkaido Lion Adventure",
+    "category": "shopping",
+    "address": "ニセコ町",
+    "hours": "Mo-Su 09:00-17:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/194421948",
+    "osmType": "way",
+    "osmId": 194421948,
+    "tags": {
+     "addr:city": "ニセコ町",
+     "phone": "0136432882",
+     "shop": "travel_agency",
+     "website": "http://hokkaido.lion-adventure.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.687437,
+     42.804153
+    ]
+   },
+   "properties": {
+    "name": "Aマートニセコ店",
+    "category": "shopping",
+    "address": "ニセコ町",
+    "sourceUrl": "https://www.openstreetmap.org/way/194421978",
+    "osmType": "way",
+    "osmId": 194421978,
+    "tags": {
+     "addr:city": "ニセコ町",
+     "contact:phone": "+81-136-44-3010",
+     "operator": "Aコープようてい",
+     "shop": "supermarket",
+     "website": "https://www.acoop-youtei.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.67771,
+     42.812248
+    ]
+   },
+   "properties": {
+    "name": "セブン-イレブン",
+    "nameEn": "7-Eleven",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/194451661",
+    "osmType": "way",
+    "osmId": 194451661,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.749197,
+     42.872314
+    ]
+   },
+   "properties": {
+    "name": "ISEKI Japan 北海道カンパニー",
+    "nameEn": "ISEKI Japan Hokkaido Company",
+    "category": "shopping",
+    "address": "倶知安町",
+    "hours": "Apr-Nov:Mo-Fr 08:30-17:30 / Dec-Mar:Mo-Fr 09:00-17:30 / Sa,Su off",
+    "sourceUrl": "https://www.openstreetmap.org/way/194726997",
+    "osmType": "way",
+    "osmId": 194726997,
+    "tags": {
+     "addr:city": "倶知安町",
+     "operator": "ISEKI Japan 北海道カンパニー",
+     "phone": "+81-136-22-0295",
+     "shop": "agrarian",
+     "website": "https://www.iseki-japan.co.jp/hokkaido/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.750902,
+     42.900202
+    ]
+   },
+   "properties": {
+    "name": "ラッキー",
+    "nameEn": "LUCKY",
+    "category": "shopping",
+    "hours": "Mo-Su,PH 09:00-21:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302565",
+    "osmType": "way",
+    "osmId": 195302565,
+    "tags": {
+     "phone": "+81 136 213677",
+     "shop": "supermarket",
+     "website": "https://www.hokuyu-lucky.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747671,
+     42.901509
+    ]
+   },
+   "properties": {
+    "name": "GIFT HOUSE やまだ園",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302667",
+    "osmType": "way",
+    "osmId": 195302667,
+    "tags": {
+     "shop": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747377,
+     42.901554
+    ]
+   },
+   "properties": {
+    "name": "100円 SHOP えだ豆君",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302681",
+    "osmType": "way",
+    "osmId": 195302681,
+    "tags": {
+     "shop": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.746617,
+     42.901897
+    ]
+   },
+   "properties": {
+    "name": "メガネの柴田",
+    "nameEn": "Shibata",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302685",
+    "osmType": "way",
+    "osmId": 195302685,
+    "tags": {
+     "shop": "optician"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747771,
+     42.902112
+    ]
+   },
+   "properties": {
+    "name": "小林米酒点",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302761",
+    "osmType": "way",
+    "osmId": 195302761,
+    "tags": {
+     "shop": "alcohol"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747432,
+     42.902896
+    ]
+   },
+   "properties": {
+    "name": "ヘアメイク 工藤",
+    "nameEn": "Hair make Kudo",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302795",
+    "osmType": "way",
+    "osmId": 195302795,
+    "tags": {
+     "shop": "hairdresser"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75218,
+     42.899872
+    ]
+   },
+   "properties": {
+    "name": "ボーダーライン",
+    "nameEn": "BoarderLine",
+    "category": "shopping",
+    "address": "倶知安町",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302820",
+    "osmType": "way",
+    "osmId": 195302820,
+    "tags": {
+     "addr:city": "倶知安町",
+     "shop": "second_hand"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747699,
+     42.901819
+    ]
+   },
+   "properties": {
+    "name": "理容ナゴヤ",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302890",
+    "osmType": "way",
+    "osmId": 195302890,
+    "tags": {
+     "shop": "hairdresser"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.74687,
+     42.901919
+    ]
+   },
+   "properties": {
+    "name": "お菓子のふじい",
+    "nameEn": "Fuji Cakes",
+    "category": "shopping",
+    "address": "北1条西3丁目",
+    "hours": "Mo-Su 08:30-19:00 / Tu off",
+    "sourceUrl": "https://www.openstreetmap.org/way/195302962",
+    "osmType": "way",
+    "osmId": 195302962,
+    "tags": {
+     "addr:city": "倶知安町",
+     "phone": "+81-136-22-0050",
+     "shop": "confectionery",
+     "website": "https://sweets-fujii.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.7507,
+     42.901262
+    ]
+   },
+   "properties": {
+    "name": "スポーツたきぐち",
+    "nameEn": "Sports Takiguchi",
+    "category": "shopping",
+    "hours": "Mo-Sa 10:00-19:00 / Su 10:00-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/195670280",
+    "osmType": "way",
+    "osmId": 195670280,
+    "tags": {
+     "shop": "ski",
+     "website": "https://www.spotaki.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.754347,
+     42.901629
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/196052278",
+    "osmType": "way",
+    "osmId": 196052278,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.747553,
+     42.904394
+    ]
+   },
+   "properties": {
+    "name": "やまぐち菓子舗",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/196416704",
+    "osmType": "way",
+    "osmId": 196416704,
+    "tags": {
+     "shop": "confectionery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.753716,
+     42.90786
+    ]
+   },
+   "properties": {
+    "name": "ローソン",
+    "nameEn": "Lawson",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/197124732",
+    "osmType": "way",
+    "osmId": 197124732,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751506,
+     42.892532
+    ]
+   },
+   "properties": {
+    "name": "プリベール",
+    "category": "shopping",
+    "address": "国道5号",
+    "sourceUrl": "https://www.openstreetmap.org/way/198556069",
+    "osmType": "way",
+    "osmId": 198556069,
+    "tags": {
+     "shop": "shoes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752243,
+     42.892603
+    ]
+   },
+   "properties": {
+    "name": "札幌日産",
+    "nameEn": "Sapporo Nissan",
+    "category": "shopping",
+    "address": "国道5号",
+    "hours": "We-Mo 09:30-18:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/198560089",
+    "osmType": "way",
+    "osmId": 198560089,
+    "tags": {
+     "shop": "car"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752424,
+     42.893053
+    ]
+   },
+   "properties": {
+    "name": "ワークアイ",
+    "nameEn": "Work & I",
+    "category": "shopping",
+    "address": "国道5号",
+    "hours": "Mo-Su 08:00-20:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/198560123",
+    "osmType": "way",
+    "osmId": 198560123,
+    "tags": {
+     "shop": "clothes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75234,
+     42.892884
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "address": "国道5号",
+    "hours": "24/7",
+    "sourceUrl": "https://www.openstreetmap.org/way/198560148",
+    "osmType": "way",
+    "osmId": 198560148,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752022,
+     42.890029
+    ]
+   },
+   "properties": {
+    "name": "Nissan",
+    "nameEn": "Nissan",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/198560184",
+    "osmType": "way",
+    "osmId": 198560184,
+    "tags": {
+     "shop": "car"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.707596,
+     42.860863
+    ]
+   },
+   "properties": {
+    "name": "ローソン",
+    "nameEn": "Lawson",
+    "category": "shopping",
+    "hours": "24/7",
+    "sourceUrl": "https://www.openstreetmap.org/way/320373003",
+    "osmType": "way",
+    "osmId": 320373003,
+    "tags": {
+     "operator": "Lawson",
+     "shop": "convenience",
+     "website": "https://www.lawson.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.703007,
+     42.862992
+    ]
+   },
+   "properties": {
+    "name": "Harros Ski Rental",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/320374788",
+    "osmType": "way",
+    "osmId": 320374788,
+    "tags": {
+     "shop": "sports"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.527869,
+     42.80629
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート 蘭越中央店",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/426080083",
+    "osmType": "way",
+    "osmId": 426080083,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75201,
+     42.884194
+    ]
+   },
+   "properties": {
+    "name": "ケーズデンキ",
+    "nameEn": "K's Denki",
+    "category": "shopping",
+    "address": "倶知安町",
+    "hours": "Mo-Su 10:00-19:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/426257914",
+    "osmType": "way",
+    "osmId": 426257914,
+    "tags": {
+     "addr:city": "倶知安町",
+     "operator": "株式会社ケーズホールディングス",
+     "phone": "+81-136-23-1123",
+     "shop": "electronics"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.75038,
+     42.880474
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート 倶知安高砂店",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/426261048",
+    "osmType": "way",
+    "osmId": 426261048,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751153,
+     42.879648
+    ]
+   },
+   "properties": {
+    "name": "ヤマダ電機倶知安店",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/426261200",
+    "osmType": "way",
+    "osmId": 426261200,
+    "tags": {
+     "shop": "electronics"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.778854,
+     42.783152
+    ]
+   },
+   "properties": {
+    "name": "湧水の里",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/429221847",
+    "osmType": "way",
+    "osmId": 429221847,
+    "tags": {
+     "shop": "yes",
+     "website": "https://www.kiniseko.com/ja/news/meisui-tofu-wakimizuno-sato-makkari"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.704765,
+     42.859613
+    ]
+   },
+   "properties": {
+    "name": "Relaxation Massage Arigato",
+    "category": "shopping",
+    "address": "Yamada Kutchan cho",
+    "sourceUrl": "https://www.openstreetmap.org/way/474520016",
+    "osmType": "way",
+    "osmId": 474520016,
+    "tags": {
+     "addr:city": "Abuta-gun, Hokkaido",
+     "shop": "massage",
+     "website": "https://www.arigatomassageniseko.com/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.722476,
+     42.863091
+    ]
+   },
+   "properties": {
+    "name": "Good Sports Ski & Snowboard Rental",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/565682157",
+    "osmType": "way",
+    "osmId": 565682157,
+    "tags": {
+     "shop": "ski"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.802782,
+     42.763466
+    ]
+   },
+   "properties": {
+    "name": "セイコーマート",
+    "nameEn": "Seicomart",
+    "category": "shopping",
+    "address": "真狩村",
+    "hours": "Mo-Su,PH 07:00-22:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/719569692",
+    "osmType": "way",
+    "osmId": 719569692,
+    "tags": {
+     "addr:city": "真狩村",
+     "contact:phone": "+81-136-55-5113",
+     "operator": "セコマ",
+     "shop": "convenience",
+     "website": "https://www.seicomart.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.804124,
+     42.763392
+    ]
+   },
+   "properties": {
+    "name": "セブン-イレブン",
+    "nameEn": "7-Eleven",
+    "category": "shopping",
+    "address": "真狩村",
+    "hours": "24/7",
+    "sourceUrl": "https://www.openstreetmap.org/way/719569713",
+    "osmType": "way",
+    "osmId": 719569713,
+    "tags": {
+     "addr:city": "真狩村",
+     "contact:phone": "+81-0136-45-2516",
+     "operator": "セブン-イレブン・ジャパン",
+     "shop": "convenience",
+     "website": "https://www.sej.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.776137,
+     42.753369
+    ]
+   },
+   "properties": {
+    "name": "Jin Boulangerie",
+    "category": "shopping",
+    "hours": "Tu-Sa 09:00-17:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/720096719",
+    "osmType": "way",
+    "osmId": 720096719,
+    "tags": {
+     "shop": "bakery"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.547954,
+     42.814345
+    ]
+   },
+   "properties": {
+    "name": "DCMニコット",
+    "nameEn": "DCM nicot",
+    "category": "shopping",
+    "address": "蘭越町",
+    "hours": "Mo-Su,PH 09:00-20:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/740117507",
+    "osmType": "way",
+    "osmId": 740117507,
+    "tags": {
+     "addr:city": "蘭越町",
+     "operator": "DCMニコット",
+     "phone": "+81-13-651-2700",
+     "shop": "doityourself",
+     "website": "https://www.dcm-nicot.co.jp/"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702348,
+     42.86215
+    ]
+   },
+   "properties": {
+    "name": "Rhythm Base Niseko",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/757101778",
+    "osmType": "way",
+    "osmId": 757101778,
+    "tags": {
+     "phone": "+81 136 23 0164",
+     "shop": "rental"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.751021,
+     42.888674
+    ]
+   },
+   "properties": {
+    "name": "ローソン",
+    "nameEn": "Lawson",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/779267194",
+    "osmType": "way",
+    "osmId": 779267194,
+    "tags": {
+     "shop": "convenience"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.752754,
+     42.882888
+    ]
+   },
+   "properties": {
+    "name": "DCM",
+    "nameEn": "DCM",
+    "category": "shopping",
+    "address": "倶知安町",
+    "hours": "Mo-Su,PH 09:30-20:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/1092588423",
+    "osmType": "way",
+    "osmId": 1092588423,
+    "tags": {
+     "addr:city": "倶知安町",
+     "contact:phone": "+81-136-23-1496",
+     "shop": "doityourself",
+     "website": "https://www.dcm-hc.co.jp/",
+     "wheelchair": "yes"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.702225,
+     42.858553
+    ]
+   },
+   "properties": {
+    "name": "Lift ticket",
+    "category": "shopping",
+    "sourceUrl": "https://www.openstreetmap.org/way/1110832807",
+    "osmType": "way",
+    "osmId": 1110832807,
+    "tags": {
+     "shop": "ticket"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.744386,
+     42.859722
+    ]
+   },
+   "properties": {
+    "name": "北海道クボタ",
+    "nameEn": "Hokkaido Kubota",
+    "category": "shopping",
+    "address": "倶知安町",
+    "hours": "Apr-Oct 08:30-17:00 / Nov-Mar 09:00-17:00",
+    "sourceUrl": "https://www.openstreetmap.org/way/1509246973",
+    "osmType": "way",
+    "osmId": 1509246973,
+    "tags": {
+     "addr:city": "倶知安町",
+     "contact:phone": "+81-136-22-0171",
+     "operator": "北海道クボタ",
+     "shop": "agrarian",
+     "website": "https://www.hokkaido-kubota.co.jp/"
+    }
+   }
+  }
+ ]
+}
