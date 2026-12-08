@@ -3,7 +3,7 @@
   "properties": {
     "resort": "niseko",
     "fetchedAt": "2026-12-08 15:30 JST",
-    "source": "手動添加（來自用戶提供，待 Overpass API 恢復後補上精確座標）"
+    "source": "手動添加（來自用戶提供，待 Overpass API 補上精確座標）"
   },
   "features": [
     {
