@@ -8,12 +8,12 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #0b1021;
-  --card: #141b2d;
-  --accent: #38bdf8;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --border: #1e293b;
+  --card: #ffffff;
+  --accent: #2f80ed;
+  --accent-dark: #1a6ad8;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
 }
 html, body, #map {
   height: 100%;
@@ -21,14 +21,40 @@ html, body, #map {
   margin: 0;
 }
 body {
-  background: var(--bg);
+  background: #eef2f7;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow: hidden;
 }
 #map { z-index: 1; }
 
-/* 右上角地區切換 */
+/* 左上：搜尋附近 + 偵測位置 */
+.top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.pill-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 22px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  font-weight: 600;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 右上：地區切換 */
 .region-tabs {
   position: absolute;
   top: 12px;
@@ -36,202 +62,237 @@ body {
   display: flex;
   gap: 6px;
   z-index: 100;
-  background: rgba(0,0,0,0.6);
-  padding: 6px 10px;
-  border-radius: 26px;
+  background: var(--card);
+  padding: 6px 8px;
+  border-radius: 24px;
   border: 1px solid var(--border);
-  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  max-width: calc(100vw - 240px);
+  overflow-x: auto;
 }
 .region-btn {
-  padding: 5px 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
+  padding: 6px 13px;
+  border: none;
+  background: transparent;
   color: var(--muted);
-  border-radius: 20px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.region-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-.region-btn:hover { border-color: var(--accent); }
-
-/* 底部分類按鈕群 - 一行過 */
-.bottom-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  gap: 8px;
-  z-index: 100;
-  background: rgba(0,0,0,0.7);
-  padding: 10px 16px;
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(6px);
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  justify-content: center;
-}
-.btn {
-  padding: 7px 14px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  border-radius: 20px;
+  border-radius: 18px;
   font-size: 0.82rem;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  font-weight: 600;
 }
-.btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-.btn:hover { border-color: var(--accent); }
+.region-btn.active { background: var(--accent); color: #fff; }
+.region-btn:hover:not(.active) { color: var(--accent); }
+
+/* 右側 zoom 控制往下移，避開地區列 */
+.leaflet-top.leaflet-right { margin-top: 58px; }
+.leaflet-bar a {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.leaflet-bar a:hover { color: var(--accent) !important; }
+
+/* 底部導航欄：分類 chips */
+.bottom-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 100;
+  background: var(--card);
+  padding: 8px 10px;
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+}
+.cat-chip {
+  padding: 8px 16px;
+  border: none;
+  background: #f3f4f6;
+  color: var(--text);
+  border-radius: 20px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.cat-chip.active { background: var(--accent); color: #fff; }
+.cat-chip:hover:not(.active) { background: #e8edf5; color: var(--accent); }
 
 /* 距離提示 */
 .hint {
   position: absolute;
-  top: 12px;
+  top: 60px;
   left: 12px;
   z-index: 100;
-  background: rgba(0,0,0,0.6);
-  padding: 8px 12px;
-  border-radius: 10px;
+  background: var(--card);
+  padding: 7px 12px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   font-size: 0.8rem;
   color: var(--muted);
-  backdrop-filter: blur(6px);
-  min-width: 140px;
-  text-align: right;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  font-weight: 600;
 }
+
+/* 地圖 pin：白卡 emoji + 名稱標籤（platinumaps 風格） */
+.pin-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.pin-card {
+  width: 38px;
+  height: 38px;
+  background: var(--card);
+  border: 2px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.pin-wrap:hover .pin-card { transform: scale(1.12); }
+.pin-label {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(255,255,255,0.95);
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  pointer-events: none;
+  display: none;
+}
+body.z15 .pin-label { display: block; }
+.poi-marker { background: none; border: none; }
 
 /* 左側詳情面板 */
 .drawer {
   position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 70px;  /* 避開底部按鈕條 */
+  top: 12px;
+  left: 12px;
+  bottom: 84px;
   width: 380px;
   background: var(--card);
-  border-right: 1px solid var(--border);
+  border-radius: 18px;
+  border: 1px solid var(--border);
   z-index: 200;
-  transform: translateX(-100%);
+  transform: translateX(calc(-100% - 24px));
   transition: transform 0.28s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 4px 0 12px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+  overflow: hidden;
 }
 .drawer.open { transform: translateX(0); }
 .drawer.handle {
-  padding: 12px 16px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-weight: 700;
   font-size: 0.95rem;
+  flex-shrink: 0;
 }
 .drawer .close-btn {
-  background: none;
+  background: #f3f4f6;
   border: none;
   color: var(--muted);
-  font-size: 1.6rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.3rem;
   cursor: pointer;
-  padding: 0 4px;
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.drawer .close-btn:hover { color: var(--text); }
+.drawer .close-btn:hover { color: var(--text); background: #e8edf5; }
 .drawer.body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-/* 照片區 */
-.photo-wrap {
-  width: 100%;
-  height: 150px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: none;
-}
-.photo-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.photo-placeholder svg { width: 40px; height: 40px; color: var(--muted); }
-
 /* 資訊區 */
-.info-wrap { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-.name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.info-wrap { display: flex; flex-direction: column; gap: 10px; }
+.name-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .name-row h2 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin: 0;
-  color: var(--accent);
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1.25;
 }
 .category-badge {
   font-size: 0.7rem;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 12px;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  background: #0f172a;
+  border: none;
+  color: #fff;
+  background: var(--accent);
   white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 700;
 }
 .field-row { display: flex; gap: 10px; align-items: flex-start; }
 .field-icon {
-  width: 20px;
+  width: 22px;
   flex-shrink: 0;
-  color: var(--accent);
-  font-size: 0.9rem;
-  margin-top: 2px;
+  font-size: 0.95rem;
+  margin-top: 1px;
 }
-.field-text { flex: 1; font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
-.field-text b { color: var(--text); }
+.field-text { flex: 1; font-size: 0.87rem; color: var(--text); line-height: 1.45; word-break: break-word; }
 .field-text a { color: var(--accent); text-decoration: none; }
 .field-text a:hover { text-decoration: underline; }
 
-.divider { height: 1px; background: var(--border); margin: 4px 0; }
+.divider { height: 1px; background: var(--border); margin: 2px 0; }
 
 .distance-row {
-  margin-top: 6px;
-  padding-top: 8px;
+  margin-top: 2px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .distance {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;
 }
 .osm-link {
   font-size: 0.75rem;
   color: var(--muted);
   text-decoration: underline;
+  cursor: pointer;
 }
 .osm-link:hover { color: var(--accent); }
 
@@ -240,15 +301,16 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 .tag {
   font-size: 0.68rem;
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  background: #0f172a;
+  border: none;
+  color: var(--accent-dark);
+  background: #e8f0fe;
+  font-weight: 600;
 }
 
 /* 空狀態 */
@@ -262,30 +324,23 @@ body {
   font-size: 0.9rem;
   z-index: 5;
   pointer-events: none;
+  background: var(--card);
+  padding: 10px 18px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 
-.leaflet-control-zoom { border-radius: 8px; }
-.leaflet-control-zoom a { background: var(--card); border: 1px solid var(--border); color: var(--text); }
-
-/* 地圖標記 */
-.poi-marker {
-  background: var(--accent);
-  color: #000;
-  border-radius: 50% 50% 50% 0;
-  width: 20px;
-  height: 20px;
-  transform: rotate(-45deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+/* 使用者位置 */
+.user-dot {
+  background: #ff4d4f;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255,77,79,0.4), 0 2px 6px rgba(0,0,0,0.3);
 }
 
 @media (max-width: 768px) {
-  .drawer { width: 85vw; max-width: 340px; }
+  .drawer { width: calc(100vw - 24px); max-width: 360px; }
+  .region-tabs { max-width: calc(100vw - 200px); }
 }
 </style>
 </head>
@@ -293,26 +348,29 @@ body {
 
 <div id="map"></div>
 
+<div class="top-left">
+  <button class="pill-btn" id="btnNearby">🔍 搜尋附近</button>
+  <button class="pill-btn" id="btnDetect">📍 偵測位置</button>
+</div>
+
 <div class="region-tabs">
   <button class="region-btn active" data-region="niseko">⛷️ Niseko</button>
-  <button class="region-btn" data-region="hakuba">🏔️ Hakuba</button>
-  <button class="region-btn" data-region="furano">🏔️ Furano</button>
-  <button class="region-btn" data-region="rusutsu">🏔️ Rusutsu</button>
-  <button class="region-btn" data-region="teine">🏔️ Teine</button>
+  <button class="region-btn" data-region="hakuba">Hakuba</button>
+  <button class="region-btn" data-region="furano">Furano</button>
+  <button class="region-btn" data-region="rusutsu">Rusutsu</button>
+  <button class="region-btn" data-region="teine">Teine</button>
 </div>
 
 <div class="bottom-bar">
-  <button class="btn cat-btn active" data-cat="restaurants">🍽️ 餐廳</button>
-  <button class="btn cat-btn" data-cat="onsen">♨️ 溫泉</button>
-  <button class="btn cat-btn" data-cat="viewspots">📍 觀景點</button>
-  <button class="btn cat-btn" data-cat="shopping">🛍️ 購物</button>
-  <button class="btn" id="btnNearby" title="搜尋附近">🔍 搜尋附近</button>
-  <button class="btn" id="btnDetect" title="偵測我的位置">📍 偵測位置</button>
+  <button class="cat-chip active" data-cat="restaurants">🍽️ 餐廳</button>
+  <button class="cat-chip" data-cat="onsen">♨️ 溫泉</button>
+  <button class="cat-chip" data-cat="viewspots">📍 觀景點</button>
+  <button class="cat-chip" data-cat="shopping">🛍️ 購物</button>
 </div>
 
 <div class="hint" id="hint">距離：-- m</div>
 
-<div class="empty-state" id="empty">載入 Niseko 餐廳中…</div>
+<div class="empty-state" id="empty" style="display:none;">載入中…</div>
 
 <div class="drawer" id="drawer">
   <div class="drawer handle">
@@ -321,12 +379,6 @@ body {
   </div>
   <div class="drawer body" id="drawerBody">
     <div id="drawerContent">
-      <div class="photo-wrap">
-        <div class="photo-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <div>暫無照片</div>
-        </div>
-      </div>
       <div class="info-wrap">
         <div class="name-row">
           <h2 id="dName">未命名</h2>
@@ -359,10 +411,10 @@ body {
           <span class="field-icon">📊</span>
           <span class="field-text" id="dSource">來源：OpenStreetMap</span>
         </div>
-      </div>
-      <div class="distance-row">
-        <span class="distance" id="dDistance">距離：-- m</span>
-        <span class="osm-link" id="dOsmLink" style="display:none;">在 OpenStreetMap 上開啟</span>
+        <div class="distance-row">
+          <span class="distance" id="dDistance">距離：-- m</span>
+          <span class="osm-link" id="dOsmLink" style="display:none;">在 OpenStreetMap 開啟 ↗</span>
+        </div>
       </div>
     </div>
   </div>
@@ -373,7 +425,7 @@ body {
 // 地圖初始化：Niseko 俱知安 / Hirafu 區域
 const NISEKO_CENTER = [42.8096, 140.7127];
 const map = L.map('map', {
-  zoomControl: true,
+  zoomControl: false,
   zoom: 14,
   minZoom: 12,
   maxBounds: [
@@ -383,6 +435,7 @@ const map = L.map('map', {
   maxBoundsViscosity: 1.0,
   center: NISEKO_CENTER
 });
+L.control.zoom({ position: 'topright' }).addTo(map);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap contributors',
@@ -390,11 +443,12 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19
 }).addTo(map);
 
-let markersLayer = L.featureGroup().addTo(map);
+const markersLayer = L.featureGroup().addTo(map);
 let userMarker = null;
 let accuracyCircle = null;
 let currentFeature = null;
 let userLatLng = null;
+
 const REGIONS = {
   niseko:   { center: [42.8096, 140.7127], zoom: 14, label: 'ニセコ Niseko' },
   hakuba:   { center: [36.6913, 137.8567], zoom: 13, label: 'Hakuba' },
@@ -405,11 +459,11 @@ const REGIONS = {
 let currentRegion = 'niseko';
 let currentCat = 'restaurants';
 
-const CAT_LABELS = {
-  restaurants: '🍽️ 餐廳',
-  onsen: '♨️ 溫泉',
-  viewspots: '📍 觀景點',
-  shopping: '🛍️ 購物'
+const CAT_META = {
+  restaurants: { icon: '🍽️', label: '餐廳' },
+  onsen:       { icon: '♨️', label: '溫泉' },
+  viewspots:   { icon: '📍', label: '觀景點' },
+  shopping:    { icon: '🛍️', label: '購物' }
 };
 
 const hint = document.getElementById('hint');
@@ -426,12 +480,23 @@ const dTags = document.getElementById('dTags');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
 const dOsmLink = document.getElementById('dOsmLink');
+const dTitle = document.getElementById('drawerTitle');
+
+// zoom >= 15 顯示 pin 名稱標籤
+function updateZoomClass() {
+  document.body.classList.toggle('z15', map.getZoom() >= 15);
+}
+map.on('zoomend', updateZoomClass);
 
 async function loadPoi(cat) {
   currentCat = cat;
-  document.querySelectorAll('.cat-btn').forEach(b => {
+  document.querySelectorAll('.cat-chip').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
+
+  const meta = CAT_META[cat] || {};
+  empty.textContent = '載入' + (meta.label || '') + '中…';
+  empty.style.display = 'block';
 
   const url = `data/${cat}/${currentRegion}.json`;
 
@@ -447,25 +512,39 @@ async function loadPoi(cat) {
   }
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
 function renderMarkers(data) {
   markersLayer.clearLayers();
   const features = data.features || [];
+  const meta = CAT_META[currentCat] || { icon: '📍' };
   features.forEach(f => {
     const c = f.geometry.coordinates;
     const p = f.properties || {};
+    const name = p.name || '';
+    const html =
+      '<div class="pin-wrap">' +
+        '<div class="pin-card">' + meta.icon + '</div>' +
+        (name ? '<div class="pin-label">' + escapeHtml(name) + '</div>' : '') +
+      '</div>';
     const m = L.marker([c[1], c[0]], {
       icon: L.divIcon({
         className: 'poi-marker',
-        html: '●',
-        iconSize: [20, 20],
-        iconAnchor: [10, 10]
+        html: html,
+        iconSize: [38, 38],
+        iconAnchor: [19, 19]
       })
     }).addTo(markersLayer);
     m.on('click', () => openDrawer(f));
   });
   if (features.length > 0) {
-    map.fitBounds(markersLayer.getBounds(), { padding: [60, 100] });
+    map.fitBounds(markersLayer.getBounds(), { padding: [70, 110] });
   }
+  updateZoomClass();
 }
 
 function openDrawer(f) {
@@ -473,22 +552,24 @@ function openDrawer(f) {
   const c = f.geometry.coordinates;
   const p = f.properties || {};
   const tags = p.tags || {};
+  const meta = CAT_META[currentCat] || { label: '詳情' };
 
+  dTitle.textContent = (meta.label || '詳情') + '詳情';
   dName.textContent = p.name || '未命名';
-  dCategory.textContent = CAT_LABELS[currentCat] || p.category || '未知';
-  dAddress.textContent = (p.address || '—');
-  dHours.textContent = (p.hours || '—');
+  dCategory.textContent = meta.label || p.category || '未知';
+  dAddress.textContent = '地址：' + (p.address || '—');
+  dHours.textContent = '營業時間：' + (p.hours || '—');
 
-  // 電話、網站從 tags 讀取（OSM 數據結構）
-  dPhone.textContent = (tags.phone || '—');
+  dPhone.textContent = '電話：' + (tags.phone || '—');
   const website = tags.website || p.sourceUrl || '';
   if (website && website.startsWith('http')) {
-    dWebsite.innerHTML = `<a href="${website}" target="_blank">${website.replace(/^https?:\/\//, '')}</a>`;
+    dWebsite.innerHTML = '網站：<a href="' + escapeHtml(website) + '" target="_blank" rel="noopener">' +
+      escapeHtml(website.replace(/^https?:\/\//, '').split('/')[0]) + '</a>';
   } else {
-    dWebsite.textContent = '—';
+    dWebsite.textContent = '網站：—';
   }
 
-  // 類別細節標籤
+  // 類別細節
   const detailTags = [];
   if (tags.shop) detailTags.push('店舖：' + tags.shop);
   if (tags.tourism) detailTags.push('景點：' + tags.tourism);
@@ -501,22 +582,23 @@ function openDrawer(f) {
   // 標籤列
   dTags.innerHTML = '';
   const allTags = [];
+  if (tags.cuisine) String(tags.cuisine).split(';').forEach(t => allTags.push(t));
   if (tags.shop) allTags.push(tags.shop);
   if (tags.tourism) allTags.push(tags.tourism);
   if (tags.amenity) allTags.push(tags.amenity);
-  if (tags.cuisine) allTags.push(tags.cuisine);
-  if (tags.natural) allTags.push(tags.natural);
-  if (tags.leisure) allTags.push(tags.leisure);
-  if (tags.wheelchair) allTags.push('輪椅可達');
-  if (tags.operator) allTags.push('營運：' + tags.operator);
-  allTags.forEach(t => {
+  if (tags.wheelchair === 'yes') allTags.push('輪椅可達');
+  if (tags.takeaway === 'yes') allTags.push('外賣');
+  if (tags.outdoor_seating === 'yes') allTags.push('戶外座位');
+  if (tags.wifi) allTags.push('Wi-Fi');
+  if (tags.opening_hours) allTags.push(tags.opening_hours);
+  allTags.slice(0, 8).forEach(t => {
     const el = document.createElement('span');
     el.className = 'tag';
     el.textContent = t;
     dTags.appendChild(el);
   });
 
-  dSource.textContent = p.source ? p.source : 'OpenStreetMap (ODbL)';
+  dSource.textContent = '來源：' + (p.source || 'OpenStreetMap (ODbL)');
 
   const osmUrl = p.sourceUrl || '';
   if (osmUrl && osmUrl.includes('openstreetmap.org')) {
@@ -526,17 +608,24 @@ function openDrawer(f) {
     dOsmLink.style.display = 'none';
   }
 
+  updateDistance();
+
+  drawer.classList.add('open');
+  document.getElementById('drawerBody').scrollTop = 0;
+}
+
+function updateDistance() {
+  if (!currentFeature) return;
+  const c = currentFeature.geometry.coordinates;
+  const fmt = d => d >= 1000 ? (d/1000).toFixed(1) + ' km' : Math.round(d) + ' m';
   if (userLatLng) {
     const d = map.distance(userLatLng, [c[1], c[0]]);
-    dDistance.textContent = '距離：' + Math.round(d) + ' m';
-    hint.textContent = '距離：' + Math.round(d) + ' m';
+    dDistance.textContent = '距離：' + fmt(d);
+    hint.textContent = '距離：' + fmt(d);
   } else {
     dDistance.textContent = '距離：-- m';
     hint.textContent = '距離：-- m';
   }
-
-  drawer.classList.add('open');
-  document.getElementById('drawerBody').scrollTop = 0;
 }
 
 function closeDrawer() {
@@ -545,13 +634,10 @@ function closeDrawer() {
 }
 
 document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
-drawer.addEventListener('click', (e) => {
-  if (e.target.id === 'drawer') closeDrawer();
-});
 map.on('click', closeDrawer);
 
 // 類別切換
-document.querySelectorAll('.cat-btn').forEach(btn => {
+document.querySelectorAll('.cat-chip').forEach(btn => {
   btn.addEventListener('click', () => {
     const cat = btn.dataset.cat;
     closeDrawer();
@@ -586,28 +672,24 @@ document.getElementById('btnDetect').addEventListener('click', () => {
     userLatLng = L.latLng(pos.coords.latitude, pos.coords.longitude);
     if (userMarker) map.removeLayer(userMarker);
     if (accuracyCircle) map.removeLayer(accuracyCircle);
-    userMarker = L.circleMarker(userLatLng, {
-      radius: 8,
-      color: '#fff',
-      weight: 2,
-      fillColor: '#ff4d4f',
-      fillOpacity: 0.9
+    userMarker = L.marker(userLatLng, {
+      icon: L.divIcon({
+        className: 'user-dot-wrap',
+        html: '<div class="user-dot" style="width:16px;height:16px;"></div>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      })
     }).addTo(map);
     accuracyCircle = L.circle(userLatLng, {
       radius: pos.coords.accuracy || 50,
       color: '#ff4d4f',
       fillColor: '#ff4d4f',
-      fillOpacity: 0.1,
+      fillOpacity: 0.08,
       weight: 1
     }).addTo(map);
     map.flyTo(userLatLng, 15);
     hint.textContent = '已偵測到您的位置';
-    if (currentFeature) {
-      const c = currentFeature.geometry.coordinates;
-      const d = map.distance(userLatLng, [c[1], c[0]]);
-      dDistance.textContent = '距離：' + Math.round(d) + ' m';
-      hint.textContent = '距離：' + Math.round(d) + ' m';
-    }
+    updateDistance();
   }, err => {
     alert('無法偵測位置：' + err.message);
   });
@@ -616,8 +698,8 @@ document.getElementById('btnDetect').addEventListener('click', () => {
 // 搜尋附近
 document.getElementById('btnNearby').addEventListener('click', () => {
   const center = userLatLng || map.getCenter();
-  hint.textContent = '搜尋附近：' + center.lat.toFixed(3) + ', ' + center.lng.toFixed(3);
-  map.flyTo(center, 14);
+  map.flyTo(center, 15);
+  hint.textContent = '已移至附近範圍';
 });
 
 loadPoi(currentCat);
