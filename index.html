@@ -84,7 +84,7 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 44%;
+  height: 52%;
   background: var(--card);
   border-top: 1px solid var(--border);
   z-index: 50;
@@ -95,7 +95,7 @@ body {
 }
 .drawer.open { transform: translateY(0); }
 .drawer.handle {
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -116,18 +116,93 @@ body {
 .drawer.body {
   flex: 1;
   overflow-y: auto;
-  padding: 14px 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-.drawer h2 { font-size: 1.25rem; margin-bottom: 6px; color: var(--accent); }
-.drawer p { font-size: 0.9rem; color: var(--muted); margin: 4px 0; }
-.drawer .meta { display: grid; gap: 4px; margin-top: 10px; font-size: 0.85rem; }
-.drawer .meta b { color: var(--text); }
+
+/* 照片區 */
+.photo-wrap {
+  width: 100%;
+  height: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.photo-placeholder svg { width: 48px; height: 48px; color: var(--muted); }
+
+/* 資訊區 */
+.info-wrap { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.name-row h2 {
+  font-size: 1.35rem;
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.category-badge {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: #0f172a;
+  white-space: nowrap;
+}
+.field-row { display: flex; gap: 10px; align-items: flex-start; }
+.field-icon {
+  width: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+.field-text { flex: 1; font-size: 0.9rem; color: var(--muted); line-height: 1.4; }
+.field-text b { color: var(--text); }
+.field-text a { color: var(--accent); text-decoration: none; }
+.field-text a:hover { text-decoration: underline; }
+
+.divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+.distance-row {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 .distance {
-  margin-top: 12px;
   font-size: 0.85rem;
   color: var(--accent);
   font-weight: 600;
 }
+.osm-link {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.osm-link:hover { color: var(--accent); }
 
 /* 空狀態 */
 .empty-state {
@@ -180,21 +255,53 @@ body {
 
 <div class="drawer" id="drawer">
   <div class="drawer handle">
-    <span id="drawerTitle">餐廳詳情</span>
+    <span id="drawerTitle">詳情</span>
     <button class="close-btn" id="btnCloseDrawer">&times;</button>
   </div>
   <div class="drawer body" id="drawerBody">
     <div id="drawerContent">
-      <h2 id="dName">未命名餐廳</h2>
-      <p id="dAddress">地址：—</p>
-      <p id="dHours">營業時間：—</p>
-      <p id="dExtra">類型：—</p>
-      <div class="meta">
-        <div><b>推薦：</b> <span id="dRecommend">—</span></div>
-        <div><b>來源：</b> <span id="dSource">OpenStreetMap</span></div>
+      <div class="photo-wrap">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <div>暫無照片</div>
+        </div>
       </div>
-      <div class="distance" id="dDistance">距離：-- m</div>
-      <p style="margin-top:14px;font-size:0.75rem;color:#64748b;">點擊地圖空白處可關閉詳情</p>
+      <div class="info-wrap">
+        <div class="name-row">
+          <h2 id="dName">未命名</h2>
+          <span class="category-badge" id="dCategory">餐廳</span>
+        </div>
+        <div class="divider"></div>
+        <div class="field-row">
+          <span class="field-icon">📍</span>
+          <span class="field-text" id="dAddress">地址：—</span>
+        </div>
+        <div class="field-row">
+          <span class="field-icon">🕒</span>
+          <span class="field-text" id="dHours">營業時間：—</span>
+        </div>
+        <div class="field-row">
+          <span class="field-icon">📞</span>
+          <span class="field-text" id="dPhone">電話：—</span>
+        </div>
+        <div class="field-row">
+          <span class="field-icon">🌐</span>
+          <span class="field-text" id="dWebsite">網站：—</span>
+        </div>
+        <div class="field-row">
+          <span class="field-icon">🍽️</span>
+          <span class="field-text" id="dExtra">類型：—</span>
+        </div>
+        <div class="divider"></div>
+        <div class="field-row">
+          <span class="field-icon">📊</span>
+          <span class="field-text" id="dSource">來源：OpenStreetMap</span>
+        </div>
+      </div>
+      <div class="distance-row">
+        <span class="distance" id="dDistance">距離：-- m</span>
+        <span class="osm-link" id="dOsmLink" style="display:none;">在 OpenStreetMap 上開啟</span>
+      </div>
     </div>
   </div>
 </div>
@@ -237,16 +344,18 @@ const hint = document.getElementById('hint');
 const empty = document.getElementById('empty');
 const drawer = document.getElementById('drawer');
 const dName = document.getElementById('dName');
+const dCategory = document.getElementById('dCategory');
 const dAddress = document.getElementById('dAddress');
 const dHours = document.getElementById('dHours');
+const dPhone = document.getElementById('dPhone');
+const dWebsite = document.getElementById('dWebsite');
 const dExtra = document.getElementById('dExtra');
-const dRecommend = document.getElementById('dRecommend');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
+const dOsmLink = document.getElementById('dOsmLink');
 
 async function loadPoi(cat) {
   currentCat = cat;
-  // 更新按鈕 active 狀態
   document.querySelectorAll('.cat-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
@@ -295,21 +404,29 @@ function openDrawer(f) {
   const isOnsen = currentCat === 'onsen';
 
   dName.textContent = p.name || '未命名';
-  dAddress.textContent = '地址：' + (p.address || '—');
-  dHours.textContent = '營業時間：' + (p.hours || '—');
+  dCategory.textContent = isOnsen ? '溫泉' : (p.cuisine ? p.cuisine.split(',')[0] : '餐廳');
+  dAddress.textContent = (p.address || '—');
+  dHours.textContent = (p.hours || '—');
+  dPhone.textContent = (p.phone || '—');
 
-  if (isOnsen) {
-    dExtra.textContent = '類型：溫泉';
-    dRecommend.style.display = 'none';
-    dRecommend.parentElement.style.display = 'none';
+  const website = p.sourceUrl || '';
+  if (website && website.startsWith('http')) {
+    dWebsite.innerHTML = `<a href="${website}" target="_blank">${website}</a>`;
   } else {
-    dExtra.textContent = '類型：' + (p.cuisine || '—');
-    dRecommend.textContent = p.recommend || '—';
-    dRecommend.style.display = '';
-    dRecommend.parentElement.style.display = '';
+    dWebsite.textContent = '—';
   }
 
-  dSource.textContent = p.sourceUrl ? 'OpenStreetMap' : '示範數據';
+  dExtra.textContent = isOnsen ? '類型：溫泉' : '類型：' + (p.cuisine || '—');
+  dSource.textContent = p.source ? p.source : 'OpenStreetMap';
+
+  // OSM 連結
+  const osmUrl = p.sourceUrl || '';
+  if (osmUrl && osmUrl.includes('openstreetmap.org')) {
+    dOsmLink.href = osmUrl;
+    dOsmLink.style.display = 'inline';
+  } else {
+    dOsmLink.style.display = 'none';
+  }
 
   if (userLatLng) {
     const d = map.distance(userLatLng, [c[1], c[0]]);
