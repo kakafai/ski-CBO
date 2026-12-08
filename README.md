@@ -1,4 +1,4 @@
-# 滑雪休息隊 — Japan Ski Resort POIs
+# 滑雪休息隊 — Ski CBO
 
 滑雪休息之餘，好去處：餐廳、溫泉、觀景點、購物中心。
 
