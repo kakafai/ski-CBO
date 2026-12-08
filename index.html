@@ -191,7 +191,7 @@ body.z15 .pin-label { display: block; }
 /* 左側詳情面板 */
 .drawer {
   position: absolute;
-  top: 12px;
+  top: 58px;   /* 避開左上搜尋按鈕 */
   left: 12px;
   bottom: 84px;
   width: 380px;
@@ -207,7 +207,7 @@ body.z15 .pin-label { display: block; }
   overflow: hidden;
 }
 .drawer.open { transform: translateX(0); }
-.drawer.handle {
+.drawer-head {
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -232,7 +232,7 @@ body.z15 .pin-label { display: block; }
   justify-content: center;
 }
 .drawer .close-btn:hover { color: var(--text); background: #e8edf5; }
-.drawer.body {
+.drawer-body {
   flex: 1;
   overflow-y: auto;
   padding: 16px 18px;
@@ -373,11 +373,11 @@ body.z15 .pin-label { display: block; }
 <div class="empty-state" id="empty" style="display:none;">載入中…</div>
 
 <div class="drawer" id="drawer">
-  <div class="drawer handle">
+  <div class="drawer-head">
     <span id="drawerTitle">詳情</span>
     <button class="close-btn" id="btnCloseDrawer">&times;</button>
   </div>
-  <div class="drawer body" id="drawerBody">
+  <div class="drawer-body" id="drawerBody">
     <div id="drawerContent">
       <div class="info-wrap">
         <div class="name-row">
@@ -634,7 +634,12 @@ function closeDrawer() {
 }
 
 document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
-map.on('click', closeDrawer);
+// 只喺點地圖空白位先閂卡（點 marker 唔好閂）
+map.on('click', (e) => {
+  const t = e.originalEvent && e.originalEvent.target;
+  if (t && t.closest && t.closest('.poi-marker')) return;
+  closeDrawer();
+});
 
 // 類別切換
 document.querySelectorAll('.cat-chip').forEach(btn => {
