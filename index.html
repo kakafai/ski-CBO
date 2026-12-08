@@ -28,7 +28,41 @@ body {
 }
 #map { z-index: 1; }
 
-/* 頂部按鈕群 - 移到底部一行 */
+/* 頂部地區按鈕群 */
+.region-tabs {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  padding: 6px 10px;
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: center;
+}
+.region-btn {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.region-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+.region-btn:hover { border-color: var(--accent); }
+
+/* 底部分類按鈕群 - 一行過 */
 .topbar {
   position: absolute;
   bottom: 0;
@@ -265,7 +299,13 @@ body {
 
 <div id="map"></div>
 
-<div class="topbar">
+<div class="region-tabs">
+  <button class="region-btn active" data-region="niseko">⛷️ Niseko</button>
+  <button class="region-btn" data-region="hakuba">🏔️ Hakuba</button>
+  <button class="region-btn" data-region="furano">🏔️ Furano</button>
+  <button class="region-btn" data-region="rusutsu">🏔️ Rusutsu</button>
+  <button class="region-btn" data-region="teine">🏔️ Teine</button>
+</div>
   <button class="btn cat-btn active" data-cat="restaurants">🍽️ 餐廳</button>
   <button class="btn cat-btn" data-cat="onsen">♨️ 溫泉</button>
   <button class="btn cat-btn" data-cat="viewspots">📍 觀景點</button>
@@ -359,6 +399,15 @@ let userMarker = null;
 let accuracyCircle = null;
 let currentFeature = null;
 let userLatLng = null;
+const REGIONS = {
+  niseko:   { center: [42.8096, 140.7127], zoom: 14, label: 'ニセコ Niseko' },
+  hakuba:   { center: [36.6913, 137.8567], zoom: 13, label: 'Hakuba' },
+  furano:   { center: [43.3562, 142.3611], zoom: 13, label: 'Furano' },
+  rusutsu:  { center: [42.7071, 140.8311], zoom: 13, label: 'Rusutsu' },
+  teine:    { center: [43.0630, 141.2197], zoom: 13, label: 'Teine' }
+};
+
+let currentRegion = 'niseko';
 let currentCat = 'restaurants';
 
 const CAT_LABELS = {
@@ -389,7 +438,7 @@ async function loadPoi(cat) {
     b.classList.toggle('active', b.dataset.cat === cat);
   });
 
-  const url = `data/${cat}/${cat}.json`;
+  const url = `data/${cat}/${currentRegion}.json`;
 
   try {
     const res = await fetch(url);
@@ -512,6 +561,23 @@ document.querySelectorAll('.cat-btn').forEach(btn => {
     const cat = btn.dataset.cat;
     closeDrawer();
     loadPoi(cat);
+  });
+});
+
+// 地區切換
+document.querySelectorAll('.region-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const region = btn.dataset.region;
+    currentRegion = region;
+    document.querySelectorAll('.region-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.region === region);
+    });
+    const r = REGIONS[region];
+    if (r) {
+      map.setView(r.center, r.zoom);
+    }
+    closeDrawer();
+    loadPoi(currentCat);
   });
 });
 
