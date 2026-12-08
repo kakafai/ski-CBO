@@ -582,11 +582,9 @@ function renderMarkers(data) {
     const c = f.geometry.coordinates;
     const p = f.properties || {};
     const name = p.name || '';
-    // 必食推介 pin 用 ⭐
-    const isFeat = currentCat === 'restaurants' && !!FEATURED_MAP[name];
     const html =
       '<div class="pin-wrap">' +
-        '<div class="pin-card">' + (isFeat ? '⭐' : meta.icon) + '</div>' +
+        '<div class="pin-card">' + meta.icon + '</div>' +
         (name ? '<div class="pin-label">' + escapeHtml(name) + '</div>' : '') +
       '</div>';
     const m = L.marker([c[1], c[0]], {
