@@ -24,11 +24,11 @@ OUT_DIR = BASE / "data" / "restaurants"
 
 # 雪場中心點 (lat, lon) 與搜尋半徑 (公尺)
 RESORTS = {
-    "niseko": {"lat": 42.8096, "lon": 140.7127, "radius_m": 8000},
-    "hakuba": {"lat": 36.6913, "lon": 137.8567, "radius_m": 8000},
-    "furano": {"lat": 43.3562, "lon": 142.3611, "radius_m": 8000},
-    "rusutsu": {"lat": 42.7071, "lon": 140.8311, "radius_m": 8000},
-    "teine": {"lat": 43.0630, "lon": 141.2197, "radius_m": 8000},
+    "niseko": {"lat": 42.8096, "lon": 140.7127, "radius_m": 3000},
+    "hakuba": {"lat": 36.6913, "lon": 137.8567, "radius_m": 3000},
+    "furano": {"lat": 43.3562, "lon": 142.3611, "radius_m": 3000},
+    "rusutsu": {"lat": 42.7071, "lon": 140.8311, "radius_m": 3000},
+    "teine": {"lat": 43.0630, "lon": 141.2197, "radius_m": 3000},
 }
 
 OVERPASS_URLS = [
