@@ -3,131 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>滑雪休息隊 — Ski CBO</title>
+<title>滑雪休息隊 — Ski CBO · Niseko</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #0f172a;
-  --card: #1e293b;
+  --bg: #0b1021;
+  --card: #141b2d;
   --accent: #38bdf8;
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --border: #334155;
+  --border: #1e293b;
+}
+html, body, #map {
+  height: 100%;
+  width: 100%;
+  margin: 0;
 }
 body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  height: 100vh;
   overflow: hidden;
 }
-header {
-  padding: 12px 16px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
-header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-.controls {
+#map { z-index: 1; }
+
+/* 頂部按鈕群 */
+.topbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   gap: 8px;
-  margin-top: 10px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-.control {
-  padding: 6px 12px;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 10px;
+  border-radius: 26px;
   border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--muted);
+  backdrop-filter: blur(6px);
+}
+.btn {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
-.control.active {
-  background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
+.btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+.btn:hover { border-color: var(--accent); }
+
+/* 距離提示 */
+.hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  backdrop-filter: blur(6px);
+  min-width: 140px;
+  text-align: right;
 }
-#map {
-  height: calc(100vh - 110px);
-  width: 100%;
-}
-#panel {
+
+/* 底部詳情窗格 */
+.drawer {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 40%;
+  height: 44%;
   background: var(--card);
   border-top: 1px solid var(--border);
-  padding: 12px 16px;
-  overflow-y: auto;
-  display: none;
+  z-index: 50;
+  transform: translateY(100%);
+  transition: transform 0.28s ease;
+  display: flex;
+  flex-direction: column;
 }
-#panel.open { display: block; }
-#panel h3 { font-size: 1rem; margin-bottom: 8px; color: var(--accent); }
-#list { display: grid; gap: 8px; }
-.poi-item {
-  padding: 8px 10px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+.drawer.open { transform: translateY(0); }
+.drawer.handle {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.drawer .close-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.6rem;
   cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.drawer .close-btn:hover { color: var(--text); }
+.drawer.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+}
+.drawer h2 { font-size: 1.25rem; margin-bottom: 6px; color: var(--accent); }
+.drawer p { font-size: 0.9rem; color: var(--muted); margin: 4px 0; }
+.drawer .meta { display: grid; gap: 4px; margin-top: 10px; font-size: 0.85rem; }
+.drawer .meta b { color: var(--text); }
+.distance {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 空狀態 */
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--muted);
   font-size: 0.9rem;
+  z-index: 5;
+  pointer-events: none;
 }
-.poi-item:hover { border-color: var(--accent); }
-.poi-name { font-weight: 600; }
-.poi-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-.empty { padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-.hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
-@media (max-width: 640px) {
-  #panel { height: 45%; }
-}
+
+.leaflet-control-zoom { border-radius: 8px; }
+.leaflet-control-zoom a { background: var(--card); border: 1px solid var(--border); color: var(--text); }
 </style>
 </head>
 <body>
-<header>
-  <h1>🏔️ 滑雪休息隊 — Ski CBO</h1>
-  <p>餐廳 · 溫泉 · 觀景點 · 購物中心 · 日本地區</p>
-  <div class="controls" id="regionTabs"></div>
-  <div class="controls" id="catTabs"></div>
-  <div class="hint" id="dataHint"></div>
-</header>
 
 <div id="map"></div>
 
-<div id="panel">
-  <h3 id="panelTitle">餐廳</h3>
-  <div id="list" class="empty">資料載入中…</div>
+<div class="topbar">
+  <button class="btn" id="btnNearby" title="搜尋附近">🔍 搜尋附近</button>
+  <button class="btn" id="btnDetect" title="偵測我的位置">📍 偵測位置</button>
+  <button class="btn active" id="btnMenu" title="選單">MENU</button>
+</div>
+
+<div class="hint" id="hint">距離：-- m</div>
+
+<div class="empty-state" id="empty">載入 Niseko 餐廳中…</div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer handle">
+    <span id="drawerTitle">餐廳詳情</span>
+    <button class="close-btn" id="btnCloseDrawer">&times;</button>
+  </div>
+  <div class="drawer body" id="drawerBody">
+    <div id="drawerContent">
+      <h2 id="dName">未命名餐廳</h2>
+      <p id="dAddress">地址：—</p>
+      <p id="dHours">營業時間：—</p>
+      <p id="dCuisine">類型：—</p>
+      <div class="meta">
+        <div><b>推薦：</b> <span id="dRecommend">—</span></div>
+        <div><b>來源：</b> <span id="dSource">OpenStreetMap</span></div>
+      </div>
+      <div class="distance" id="dDistance">距離：-- m</div>
+      <p style="margin-top:14px;font-size:0.75rem;color:#64748b;">點擊地圖空白處可關閉詳情</p>
+    </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const REGIONS = [
-  { id: "niseko", label: "ニセコ Niseko", center: [42.8096, 140.7127], zoom: 11 },
-  { id: "hakuba", label: "Hakuba", center: [36.6913, 137.8567], zoom: 11 },
-  { id: "furano", label: "Furano", center: [43.3562, 142.3611], zoom: 11 },
-  { id: "rusutsu", label: "Rusutsu", center: [42.7071, 140.8311], zoom: 11 },
-  { id: "teine", label: "Teine", center: [43.0630, 141.2197], zoom: 12 }
-];
-
-const CATS = [
-  { id: "restaurants", label: "🍽️ 餐廳" },
-  { id: "onsen", label: "♨️ 溫泉" },
-  { id: "viewspots", label: "📍 觀景點" },
-  { id: "shopping", label: "🛍️ 購物中心" }
-];
-
-let currentRegion = "niseko";
-let currentCat = "restaurants";
-
-const map = L.map('map', { zoomControl: true }).setView(REGIONS[0].center, REGIONS[0].zoom);
+// 地圖初始化：Niseko 俱知安 / Hirafu 區域
+const NISEKO_CENTER = [42.8096, 140.7127];
+const map = L.map('map', {
+  zoomControl: true,
+  zoom: 13,
+  center: NISEKO_CENTER
+});
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap contributors',
@@ -135,92 +195,137 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19
 }).addTo(map);
 
-const markers = L.layerGroup().addTo(map);
+let markersLayer = L.layerGroup().addTo(map);
+let userMarker = null;
+let accuracyCircle = null;
+let currentFeature = null;
+let userLatLng = null;
 
-const regionTabs = document.getElementById('regionTabs');
-const catTabs = document.getElementById('catTabs');
-const panel = document.getElementById('panel');
-const panelTitle = document.getElementById('panelTitle');
-const list = document.getElementById('list');
-const dataHint = document.getElementById('dataHint');
+const hint = document.getElementById('hint');
+const empty = document.getElementById('empty');
+const drawer = document.getElementById('drawer');
+const dName = document.getElementById('dName');
+const dAddress = document.getElementById('dAddress');
+const dHours = document.getElementById('dHours');
+const dCuisine = document.getElementById('dCuisine');
+const dRecommend = document.getElementById('dRecommend');
+const dSource = document.getElementById('dSource');
+const dDistance = document.getElementById('dDistance');
 
-function renderTabs() {
-  regionTabs.innerHTML = '';
-  REGIONS.forEach(r => {
-    const el = document.createElement('span');
-    el.className = 'control' + (currentRegion === r.id ? ' active' : '');
-    el.textContent = r.label;
-    el.onclick = () => {
-      currentRegion = r.id;
-      document.querySelectorAll('#regionTabs .control').forEach(x => x.classList.remove('active'));
-      el.classList.add('active');
-      map.setView(r.center, r.zoom);
-      loadData();
-    };
-    regionTabs.appendChild(el);
-  });
-
-  catTabs.innerHTML = '';
-  CATS.forEach(c => {
-    const el = document.createElement('span');
-    el.className = 'control' + (currentCat === c.id ? ' active' : '');
-    el.textContent = c.label;
-    el.onclick = () => {
-      currentCat = c.id;
-      document.querySelectorAll('#catTabs .control').forEach(x => x.classList.remove('active'));
-      el.classList.add('active');
-      loadData();
-    };
-    catTabs.appendChild(el);
-  });
+async function loadPoi() {
+  try {
+    const res = await fetch('data/restaurants/niseko.json');
+    if (!res.ok) throw new Error('無資料');
+    const data = await res.json();
+    renderMarkers(data);
+    empty.style.display = 'none';
+  } catch (e) {
+    empty.textContent = '載入失敗：' + e.message;
+    empty.style.display = 'block';
+  }
 }
 
-function loadData() {
-  const region = REGIONS.find(r => r.id === currentRegion);
-  markers.clearLayers();
-  list.innerHTML = '';
-  panelTitle.textContent = CATS.find(c => c.id === currentCat).label;
-  dataHint.textContent = '';
-
-  fetch(`data/${currentCat}/${currentRegion}.json`)
-    .then(r => {
-      if (!r.ok) throw new Error('無資料');
-      return r.json();
-    })
-    .then(geojson => {
-      const features = geojson.features || [];
-      if (features.length === 0) {
-        list.innerHTML = '<div class="empty">尚無此類別資料</div>';
-        panel.classList.remove('open');
-        return;
-      }
-      features.forEach(f => {
-        const c = f.geometry.coordinates;
-        const p = f.properties || {};
-        const m = L.marker([c[1], c[0]]).bindPopup(`<b>${p.name || '未命名'}</b><br>${p.address || ''}`);
-        markers.addLayer(m);
-
-        const el = document.createElement('div');
-        el.className = 'poi-item';
-        el.innerHTML = `<div class="poi-name">${p.name || '未命名'}</div>
-          <div class="poi-meta">${p.address || ''} ${p.hours ? '· ' + p.hours : ''}</div>`;
-        el.onclick = () => map.flyTo([c[1], c[0]], 15);
-        list.appendChild(el);
-      });
-      panel.classList.add('open');
-      if (features.length > 0) {
-        map.fitBounds(markers.getBounds(), { padding: [40, 40] });
-      }
-    })
-    .catch(err => {
-      list.innerHTML = `<div class="empty">無法載入 ${currentCat} / ${currentRegion}<br>請先執行 scripts/fetch_${currentCat}.py 抓取數據</div>`;
-      panel.classList.remove('open');
-      dataHint.textContent = '提示：此檔案為示範或尚未抓取，執行 fetch 腳本可從 OpenStreetMap 取得真實數據。';
-    });
+function renderMarkers(data) {
+  markersLayer.clearLayers();
+  const features = data.features || [];
+  features.forEach(f => {
+    const c = f.geometry.coordinates;
+    const p = f.properties || {};
+    const m = L.marker([c[1], c[0]], {
+      icon: L.divIcon({
+        className: 'poi-marker',
+        html: '●',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      })
+    }).addTo(markersLayer);
+    m.on('click', () => openDrawer(f));
+  });
+  if (features.length > 0) {
+    map.fitBounds(markersLayer.getBounds(), { padding: [60, 100] });
+  }
 }
 
-renderTabs();
-loadData();
+function openDrawer(f) {
+  currentFeature = f;
+  const c = f.geometry.coordinates;
+  const p = f.properties || {};
+  dName.textContent = p.name || '未命名餐廳';
+  dAddress.textContent = '地址：' + (p.address || '—');
+  dHours.textContent = '營業時間：' + (p.hours || '—');
+  dCuisine.textContent = '類型：' + (p.cuisine || '—');
+  dRecommend.textContent = p.recommend || '—';
+  dSource.textContent = p.sourceUrl ? 'OpenStreetMap' : '示範數據';
+
+  if (userLatLng) {
+    const d = map.distance(userLatLng, [c[1], c[0]]);
+    dDistance.textContent = '距離：' + Math.round(d) + ' m';
+    hint.textContent = '距離：' + Math.round(d) + ' m';
+  } else {
+    dDistance.textContent = '距離：-- m';
+    hint.textContent = '距離：-- m';
+  }
+
+  drawer.classList.add('open');
+  document.getElementById('drawerBody').scrollTop = 0;
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  currentFeature = null;
+}
+
+document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+drawer.addEventListener('click', (e) => {
+  if (e.target.id === 'drawer') closeDrawer();
+});
+map.on('click', closeDrawer);
+
+// 偵測位置
+document.getElementById('btnDetect').addEventListener('click', () => {
+  if (!navigator.geolocation) {
+    alert('您的瀏覽器不支援地理位置偵測');
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    userLatLng = L.latLng(pos.coords.latitude, pos.coords.longitude);
+    if (userMarker) map.removeLayer(userMarker);
+    if (accuracyCircle) map.removeLayer(accuracyCircle);
+    userMarker = L.circleMarker(userLatLng, {
+      radius: 8,
+      color: '#fff',
+      weight: 2,
+      fillColor: '#ff4d4f',
+      fillOpacity: 0.9
+    }).addTo(map);
+    accuracyCircle = L.circle(userLatLng, {
+      radius: pos.coords.accuracy || 50,
+      color: '#ff4d4f',
+      fillColor: '#ff4d4f',
+      fillOpacity: 0.1,
+      weight: 1
+    }).addTo(map);
+    map.flyTo(userLatLng, 15);
+    hint.textContent = '已偵測到您的位置';
+    if (currentFeature) {
+      const c = currentFeature.geometry.coordinates;
+      const d = map.distance(userLatLng, [c[1], c[0]]);
+      dDistance.textContent = '距離：' + Math.round(d) + ' m';
+      hint.textContent = '距離：' + Math.round(d) + ' m';
+    }
+  }, err => {
+    alert('無法偵測位置：' + err.message);
+  });
+});
+
+// 搜尋附近
+document.getElementById('btnNearby').addEventListener('click', () => {
+  const center = userLatLng || map.getCenter();
+  hint.textContent = '搜尋附近：' + center.lat.toFixed(3) + ', ' + center.lng.toFixed(3);
+  map.flyTo(center, 14);
+});
+
+loadPoi();
 </script>
 </body>
 </html>
