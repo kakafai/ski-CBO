@@ -461,7 +461,10 @@ body.z15 .pin-label { display: block; }
         </div>
         <div class="distance-row">
           <span class="distance" id="dDistance">距離：-- m</span>
-          <a class="osm-link" id="dOsmLink" href="#" target="_blank" rel="noopener" style="display:none;">喺 Google Maps 開啟 ↗</a>
+          <span>
+            <a class="osm-link" id="dGmLink" href="#" target="_blank" rel="noopener" style="display:none;">Google Maps ↗</a>
+            <a class="osm-link" id="dCoordLink" href="#" target="_blank" rel="noopener" style="display:none;">📍 座標</a>
+          </span>
         </div>
       </div>
     </div>
@@ -591,7 +594,8 @@ const dExtra = document.getElementById('dExtra');
 const dTags = document.getElementById('dTags');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
-const dOsmLink = document.getElementById('dOsmLink');
+const dGmLink = document.getElementById('dGmLink');
+const dCoordLink = document.getElementById('dCoordLink');
 const dTitle = document.getElementById('drawerTitle');
 
 // zoom >= 15 顯示 pin 名稱標籤
@@ -739,10 +743,12 @@ function openDrawer(f) {
 
   dSource.textContent = '來源：' + (p.source || 'OpenStreetMap (ODbL)');
 
-  // Google Maps 搜尋（名 + 座標，唔使 API key）
-  const q = ((p.name || '') + ' ' + c[1] + ',' + c[0]).trim();
-  dOsmLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-  dOsmLink.style.display = 'inline';
+  // Google Maps：店名＋地區搜尋（多數直達店卡）＋座標後備
+  const qName = ((p.name || 'Niseko') + ' ニセコ').trim();
+  dGmLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(qName);
+  dGmLink.style.display = 'inline';
+  dCoordLink.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c[1] + ',' + c[0]);
+  dCoordLink.style.display = 'inline';
 
   updateDistance();
 
