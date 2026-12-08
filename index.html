@@ -426,17 +426,19 @@ function openDrawer(f) {
   dCategory.textContent = CAT_LABELS[currentCat] || p.category || '未知';
   dAddress.textContent = (p.address || '—');
   dHours.textContent = (p.hours || '—');
-  dPhone.textContent = (p.phone || '—');
 
-  const website = p.website || p.sourceUrl || '';
+  // 從 tags 中讀取電話、網站等欄位（OSM 數據結構）
+  const tags = p.tags || {};
+  dPhone.textContent = (tags.phone || '—');
+
+  const website = tags.website || p.sourceUrl || '';
   if (website && website.startsWith('http')) {
     dWebsite.innerHTML = `<a href="${website}" target="_blank">${website.replace(/^https?:\/\//, '')}</a>`;
   } else {
     dWebsite.textContent = '—';
   }
 
-  // 顯示類別細節（tags 中的 shop/tourism/amenity 等）
-  const tags = p.tags || {};
+  // 顯示類別細節（tags 中的 shop/tourism/amenity/cuisine 等）
   const detailTags = [];
   if (tags.shop) detailTags.push('店舖：' + tags.shop);
   if (tags.tourism) detailTags.push('景點：' + tags.tourism);
