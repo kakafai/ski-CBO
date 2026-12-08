@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>滑雪休息隊 — Japan Ski Resort POIs</title>
+<title>滑雪休息隊 — Ski CBO</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="stylesheet" href="css/style.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -33,8 +32,14 @@ header {
 }
 header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
 header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-.tabs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
-.tab {
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.control {
   padding: 6px 12px;
   border: 1px solid var(--border);
   background: var(--bg);
@@ -44,7 +49,7 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
   cursor: pointer;
   white-space: nowrap;
 }
-.tab.active {
+.control.active {
   background: var(--accent);
   color: #000;
   border-color: var(--accent);
@@ -80,6 +85,7 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 .poi-name { font-weight: 600; }
 .poi-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 .empty { padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 @media (max-width: 640px) {
   #panel { height: 45%; }
 }
@@ -87,14 +93,11 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 </head>
 <body>
 <header>
-  <h1>🏔️ 滑雪休息隊 — Japan Ski Resort POIs</h1>
+  <h1>🏔️ 滑雪休息隊 — Ski CBO</h1>
   <p>餐廳 · 溫泉 · 觀景點 · 購物中心 · 日本地區</p>
-  <div class="tabs">
-    <span class="tab active" data-cat="restaurants">🍽️ 餐廳</span>
-    <span class="tab" data-cat="onsen">♨️ 溫泉</span>
-    <span class="tab" data-cat="viewspots">📍 觀景點</span>
-    <span class="tab" data-cat="shopping">🛍️ 購物中心</span>
-  </div>
+  <div class="controls" id="regionTabs"></div>
+  <div class="controls" id="catTabs"></div>
+  <div class="hint" id="dataHint"></div>
 </header>
 
 <div id="map"></div>
@@ -106,7 +109,25 @@ header p { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('map', { zoomControl: true }).setView([42.8096, 140.7127], 11);
+const REGIONS = [
+  { id: "niseko", label: "ニセコ Niseko", center: [42.8096, 140.7127], zoom: 11 },
+  { id: "hakuba", label: "Hakuba", center: [36.6913, 137.8567], zoom: 11 },
+  { id: "furano", label: "Furano", center: [43.3562, 142.3611], zoom: 11 },
+  { id: "rusutsu", label: "Rusutsu", center: [42.7071, 140.8311], zoom: 11 },
+  { id: "teine", label: "Teine", center: [43.0630, 141.2197], zoom: 12 }
+];
+
+const CATS = [
+  { id: "restaurants", label: "🍽️ 餐廳" },
+  { id: "onsen", label: "♨️ 溫泉" },
+  { id: "viewspots", label: "📍 觀景點" },
+  { id: "shopping", label: "🛍️ 購物中心" }
+];
+
+let currentRegion = "niseko";
+let currentCat = "restaurants";
+
+const map = L.map('map', { zoomControl: true }).setView(REGIONS[0].center, REGIONS[0].zoom);
 
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
   attribution: '© OpenStreetMap contributors © CARTO',
@@ -115,20 +136,53 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
 }).addTo(map);
 
 const markers = L.layerGroup().addTo(map);
-const tabs = document.querySelectorAll('.tab');
+
+const regionTabs = document.getElementById('regionTabs');
+const catTabs = document.getElementById('catTabs');
 const panel = document.getElementById('panel');
 const panelTitle = document.getElementById('panelTitle');
 const list = document.getElementById('list');
+const dataHint = document.getElementById('dataHint');
 
-let currentCat = 'restaurants';
+function renderTabs() {
+  regionTabs.innerHTML = '';
+  REGIONS.forEach(r => {
+    const el = document.createElement('span');
+    el.className = 'control' + (currentRegion === r.id ? ' active' : '');
+    el.textContent = r.label;
+    el.onclick = () => {
+      currentRegion = r.id;
+      document.querySelectorAll('#regionTabs .control').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      map.setView(r.center, r.zoom);
+      loadData();
+    };
+    regionTabs.appendChild(el);
+  });
 
-function loadGeoJSON(cat, resort = 'niseko') {
+  catTabs.innerHTML = '';
+  CATS.forEach(c => {
+    const el = document.createElement('span');
+    el.className = 'control' + (currentCat === c.id ? ' active' : '');
+    el.textContent = c.label;
+    el.onclick = () => {
+      currentCat = c.id;
+      document.querySelectorAll('#catTabs .control').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      loadData();
+    };
+    catTabs.appendChild(el);
+  });
+}
+
+function loadData() {
+  const region = REGIONS.find(r => r.id === currentRegion);
   markers.clearLayers();
   list.innerHTML = '';
-  panelTitle.textContent = cat === 'restaurants' ? '餐廳' :
-    cat === 'onsen' ? '溫泉' : cat === 'viewspots' ? '觀景點' : '購物中心';
+  panelTitle.textContent = CATS.find(c => c.id === currentCat).label;
+  dataHint.textContent = '';
 
-  fetch(`data/${cat}/${resort}.json`)
+  fetch(`data/${currentCat}/${currentRegion}.json`)
     .then(r => {
       if (!r.ok) throw new Error('無資料');
       return r.json();
@@ -154,24 +208,19 @@ function loadGeoJSON(cat, resort = 'niseko') {
         list.appendChild(el);
       });
       panel.classList.add('open');
-      map.fitBounds(markers.getBounds(), { padding: [40, 40] });
+      if (features.length > 0) {
+        map.fitBounds(markers.getBounds(), { padding: [40, 40] });
+      }
     })
     .catch(err => {
-      list.innerHTML = `<div class="empty">無法載入 ${cat} 資料<br>請先執行 scripts/fetch_${cat === 'restaurants' ? 'restaurants' : cat}.py 抓取</div>`;
+      list.innerHTML = `<div class="empty">無法載入 ${currentCat} / ${currentRegion}<br>請先執行 scripts/fetch_${currentCat}.py 抓取數據</div>`;
       panel.classList.remove('open');
+      dataHint.textContent = '提示：此檔案為示範或尚未抓取，執行 fetch 腳本可從 OpenStreetMap 取得真實數據。';
     });
 }
 
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    currentCat = tab.dataset.cat;
-    loadGeoJSON(currentCat);
-  });
-});
-
-loadGeoJSON(currentCat);
+renderTabs();
+loadData();
 </script>
 </body>
 </html>
