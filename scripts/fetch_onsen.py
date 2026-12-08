@@ -11,6 +11,7 @@ fetch_onsen.py
 """
 
 import json
+import os
 import time
 import urllib.request
 import urllib.parse
@@ -27,10 +28,24 @@ RESORTS = {
     "niseko": {"lat": 42.8096, "lon": 140.7127, "radius_m": 3000},
 }
 
-OVERPASS_URLS = [
+# overpass.ch 需要 API key，從環境變數讀取（免費註冊: https://overpass.ch/signup）
+OVERPASS_CH_API_KEY = os.environ.get("OVERPASS_CH_API_KEY", "")
+
+# 公共端點（無需 API key，但容易過載）
+PUBLIC_OVERPASS_URLS = [
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass-api.de/api/interpreter",
 ]
+
+# 建構 endpoint 列表：有 overpass.ch key 時優先使用
+def build_overpass_urls():
+    urls = []
+    if OVERPASS_CH_API_KEY:
+        urls.append(f"https://api.overpass.ch/v1/{OVERPASS_CH_API_KEY}/interpreter")
+    urls.extend(PUBLIC_OVERPASS_URLS)
+    return urls
+
+OVERPASS_URLS = build_overpass_urls()
 
 HEADERS = {
     "User-Agent": "ski-CBO/1.0 (https://github.com/kakafai/ski-CBO)",
