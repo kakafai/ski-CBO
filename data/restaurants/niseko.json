@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "resort": "niseko",
+    "fetchedAt": "2026-12-08 15:00 JST",
+    "source": "示範數據（Demo data）",
+    "note": "待 Overpass API 恢復後，請執行 python3 scripts/fetch_restaurants.py 抓取真實數據"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.7008, 42.8062]
+      },
+      "properties": {
+        "name": "The Noodle Shop",
+        "nameEn": "The Noodle Shop",
+        "category": "restaurant",
+        "address": "Niseko Hirafu, Kutchan, Hokkaido",
+        "hours": "11:00-22:00",
+        "cuisine": "ramen",
+        "sourceUrl": "https://www.openstreetmap.org/",
+        "recommend": "必食拉麵"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.7230, 42.8310]
+      },
+      "properties": {
+        "name": "Niseko Village Dining",
+        "nameEn": "Niseko Village Dining",
+        "category": "restaurant",
+        "address": "Niseko Village, Hokkaido",
+        "hours": "08:00-21:00",
+        "cuisine": "japanese",
+        "sourceUrl": "https://www.openstreetmap.org/",
+        "recommend": "雪場上山路口餐廳"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.6910, 42.8220]
+      },
+      "properties": {
+        "name": "Hirafu Main Street Restaurant",
+        "nameEn": "Hirafu Main Street Restaurant",
+        "category": "restaurant",
+        "address": "Hirafu Main Street, Niseko, Hokkaido",
+        "hours": "17:00-23:00",
+        "cuisine": "izakaya",
+        "sourceUrl": "https://www.openstreetmap.org/",
+        "recommend": "晚上居酒屋"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.7100, 42.8000]
+      },
+      "properties": {
+        "name": "Annupuri Cafe",
+        "nameEn": "Annupuri Cafe",
+        "category": "restaurant",
+        "address": "Annupuri, Niseko, Hokkaido",
+        "hours": "09:00-17:00",
+        "cuisine": "cafe",
+        "sourceUrl": "https://www.openstreetmap.org/",
+        "recommend": "滑雪休息咖啡店"
+      }
+    }
+  ]
+}
