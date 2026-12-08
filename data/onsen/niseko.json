@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "resort": "niseko",
+    "fetchedAt": "2026-12-08 15:30 JST",
+    "source": "手動添加（來自用戶提供，待 Overpass API 恢復後補上精確座標）"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.7120, 42.7980]
+      },
+      "properties": {
+        "name": "Niseko Annupuri Onsen Yushintei",
+        "nameEn": "Niseko Annupuri Onsen Yushintei",
+        "category": "onsen",
+        "address": "Niseko Annupuri, Kutchan, Hokkaido",
+        "hours": "10:00-22:00",
+        "sourceUrl": "",
+        "recommend": "安努普里溫泉"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.6880, 42.8060]
+      },
+      "properties": {
+        "name": "Ikoi no Yujuku Iroha（伊科伊之湯宿伊呂波酒店）",
+        "nameEn": "Ikoi no Yujuku Iroha",
+        "category": "onsen",
+        "address": "Niseko Hirafu, Kutchan, Hokkaido",
+        "hours": "11:00-23:00",
+        "sourceUrl": "",
+        "recommend": "日式溫泉旅館"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [140.7020, 42.8030]
+      },
+      "properties": {
+        "name": "新雪谷站溫泉 Kiranoyu",
+        "nameEn": "Niseko Station Onsen Kiranoyu",
+        "category": "onsen",
+        "address": "Niseko Station area, Kutchan, Hokkaido",
+        "hours": "09:00-21:00",
+        "sourceUrl": "",
+        "recommend": "車站附近溫泉"
+      }
+    }
+  ]
+}
