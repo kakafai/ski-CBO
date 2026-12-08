@@ -129,9 +129,9 @@ let currentCat = "restaurants";
 
 const map = L.map('map', { zoomControl: true }).setView(REGIONS[0].center, REGIONS[0].zoom);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '© OpenStreetMap contributors © CARTO',
-  subdomains: 'abcd',
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors',
+  subdomains: 'abc',
   maxZoom: 19
 }).addTo(map);
 
