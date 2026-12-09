@@ -1,6 +1,8 @@
 {
  "type": "FeatureCollection",
- "name": "niseko-kutchan-shopping",
+ "name": "niseko-shopping",
+ "license": "ODbL-1.0",
+ "attribution": "Contains information from OpenStreetMap, which is made available here under the Open Database License (ODbL). Copyright (c) OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
  "features": [
   {
    "type": "Feature",
@@ -548,6 +550,7 @@
     "osmType": "node",
     "osmId": 2111945091,
     "tags": {
+     "opening_hours": "Mo-Su 08:00-23:00",
      "operator": "ÆON Group",
      "shop": "supermarket",
      "website": "http://www.mv-hokkaido.co.jp/shop/kutchan/"
@@ -779,6 +782,7 @@
     "osmType": "node",
     "osmId": 4104040989,
     "tags": {
+     "opening_hours": "Mo-Su 10:00-19:00",
      "phone": "0136-21-5615",
      "shop": "mobile_phone"
     }
@@ -803,6 +807,7 @@
     "osmType": "node",
     "osmId": 4104041089,
     "tags": {
+     "opening_hours": "Mo-Su 10:00-19:00",
      "phone": "0120-680-797",
      "shop": "mobile_phone"
     }
@@ -845,6 +850,7 @@
     "osmType": "node",
     "osmId": 4106935689,
     "tags": {
+     "opening_hours": "Tu-Su 08:30-18:00",
      "shop": "butcher"
     }
    }
@@ -929,6 +935,7 @@
     "osmId": 4109088794,
     "tags": {
      "addr:city": "倶知安町",
+     "opening_hours": "Mo-Su 05:00-00:00",
      "shop": "convenience"
     }
    }
@@ -1030,6 +1037,7 @@
     "osmType": "node",
     "osmId": 4109108789,
     "tags": {
+     "opening_hours": "Mo-Su 07:00-22:00",
      "shop": "dry_cleaning"
     }
    }
@@ -1212,6 +1220,7 @@
     "osmType": "node",
     "osmId": 4220890238,
     "tags": {
+     "opening_hours": "Mo-Su 10:00-23:00",
      "shop": "convenience",
      "website": "https://satudora.jp"
     }
@@ -1339,6 +1348,7 @@
     "osmType": "node",
     "osmId": 5417810525,
     "tags": {
+     "opening_hours": "Mo-Fr 09:00-18:00",
      "shop": "convenience"
     }
    }
@@ -1361,6 +1371,7 @@
     "osmId": 5439323913,
     "tags": {
      "amenity": "ski_rental",
+     "opening_hours": "Mo-Su 08:00-18:00",
      "phone": "+81136582501",
      "shop": "sports",
      "website": "https://winter1st.com/"
@@ -1628,6 +1639,7 @@
     "osmType": "node",
     "osmId": 6919056721,
     "tags": {
+     "opening_hours": "Mo, We-Su 10:00-19:00",
      "shop": "yes"
     }
    }
@@ -1757,6 +1769,7 @@
     "osmType": "node",
     "osmId": 12564329866,
     "tags": {
+     "opening_hours": "24/7",
      "shop": "convenience"
     }
    }
@@ -1798,6 +1811,7 @@
     "osmType": "node",
     "osmId": 12747807501,
     "tags": {
+     "opening_hours": "Mo-Su 09:00-21:00",
      "shop": "laundry"
     }
    }
@@ -1839,6 +1853,7 @@
     "osmType": "node",
     "osmId": 12757030201,
     "tags": {
+     "opening_hours": "We-Mo 09:00-18:00",
      "shop": "hairdresser"
     }
    }
@@ -1943,6 +1958,7 @@
     "osmType": "way",
     "osmId": 193434361,
     "tags": {
+     "opening_hours": "Mo-Su 06:30-23:00",
      "shop": "convenience",
      "website": "https://seicomart.co.jp/"
     }
@@ -2051,6 +2067,7 @@
     "osmId": 193454947,
     "tags": {
      "addr:city": "倶知安町",
+     "opening_hours": "09:00-21:00",
      "phone": "+81 136 23 0123",
      "shop": "supermarket",
      "website": "https://www.sapporo.coop/shop/detail.html?no=54"
@@ -2092,13 +2109,13 @@
     "name": "北海道ライオンアドベンチャー",
     "nameEn": "Hokkaido Lion Adventure",
     "category": "shopping",
-    "address": "ニセコ町",
     "hours": "Mo-Su 09:00-17:00",
     "sourceUrl": "https://www.openstreetmap.org/way/194421948",
     "osmType": "way",
     "osmId": 194421948,
     "tags": {
      "addr:city": "ニセコ町",
+     "opening_hours": "Mo-Su 09:00-17:00",
      "phone": "0136432882",
      "shop": "travel_agency",
      "website": "http://hokkaido.lion-adventure.com/"
@@ -2117,7 +2134,6 @@
    "properties": {
     "name": "Aマートニセコ店",
     "category": "shopping",
-    "address": "ニセコ町",
     "sourceUrl": "https://www.openstreetmap.org/way/194421978",
     "osmType": "way",
     "osmId": 194421978,
@@ -2164,13 +2180,13 @@
     "name": "ISEKI Japan 北海道カンパニー",
     "nameEn": "ISEKI Japan Hokkaido Company",
     "category": "shopping",
-    "address": "倶知安町",
     "hours": "Apr-Nov:Mo-Fr 08:30-17:30 / Dec-Mar:Mo-Fr 09:00-17:30 / Sa,Su off",
     "sourceUrl": "https://www.openstreetmap.org/way/194726997",
     "osmType": "way",
     "osmId": 194726997,
     "tags": {
      "addr:city": "倶知安町",
+     "opening_hours": "Apr-Nov:Mo-Fr 08:30-17:30; Dec-Mar:Mo-Fr 09:00-17:30; Sa,Su off",
      "operator": "ISEKI Japan 北海道カンパニー",
      "phone": "+81-136-22-0295",
      "shop": "agrarian",
@@ -2196,6 +2212,7 @@
     "osmType": "way",
     "osmId": 195302565,
     "tags": {
+     "opening_hours": "Mo-Su,PH 09:00-21:00",
      "phone": "+81 136 213677",
      "shop": "supermarket",
      "website": "https://www.hokuyu-lucky.co.jp/"
@@ -2317,7 +2334,6 @@
     "name": "ボーダーライン",
     "nameEn": "BoarderLine",
     "category": "shopping",
-    "address": "倶知安町",
     "sourceUrl": "https://www.openstreetmap.org/way/195302820",
     "osmType": "way",
     "osmId": 195302820,
@@ -2367,6 +2383,7 @@
     "osmId": 195302962,
     "tags": {
      "addr:city": "倶知安町",
+     "opening_hours": "Mo-Su 08:30-19:00; Tu off",
      "phone": "+81-136-22-0050",
      "shop": "confectionery",
      "website": "https://sweets-fujii.com/"
@@ -2391,6 +2408,7 @@
     "osmType": "way",
     "osmId": 195670280,
     "tags": {
+     "opening_hours": "Mo-Sa 10:00-19:00; Su 10:00-18:00",
      "shop": "ski",
      "website": "https://www.spotaki.co.jp/"
     }
@@ -2498,6 +2516,7 @@
     "osmType": "way",
     "osmId": 198560089,
     "tags": {
+     "opening_hours": "We-Mo 09:30-18:00",
      "shop": "car"
     }
    }
@@ -2521,6 +2540,7 @@
     "osmType": "way",
     "osmId": 198560123,
     "tags": {
+     "opening_hours": "Mo-Su 08:00-20:00",
      "shop": "clothes"
     }
    }
@@ -2544,6 +2564,7 @@
     "osmType": "way",
     "osmId": 198560148,
     "tags": {
+     "opening_hours": "24/7",
      "shop": "convenience"
     }
    }
@@ -2587,6 +2608,7 @@
     "osmType": "way",
     "osmId": 320373003,
     "tags": {
+     "opening_hours": "24/7",
      "operator": "Lawson",
      "shop": "convenience",
      "website": "https://www.lawson.jp/"
@@ -2646,13 +2668,13 @@
     "name": "ケーズデンキ",
     "nameEn": "K's Denki",
     "category": "shopping",
-    "address": "倶知安町",
     "hours": "Mo-Su 10:00-19:00",
     "sourceUrl": "https://www.openstreetmap.org/way/426257914",
     "osmType": "way",
     "osmId": 426257914,
     "tags": {
      "addr:city": "倶知安町",
+     "opening_hours": "Mo-Su 10:00-19:00",
      "operator": "株式会社ケーズホールディングス",
      "phone": "+81-136-23-1123",
      "shop": "electronics"
@@ -2776,7 +2798,6 @@
     "name": "セイコーマート",
     "nameEn": "Seicomart",
     "category": "shopping",
-    "address": "真狩村",
     "hours": "Mo-Su,PH 07:00-22:00",
     "sourceUrl": "https://www.openstreetmap.org/way/719569692",
     "osmType": "way",
@@ -2784,6 +2805,7 @@
     "tags": {
      "addr:city": "真狩村",
      "contact:phone": "+81-136-55-5113",
+     "opening_hours": "Mo-Su,PH 07:00-22:00",
      "operator": "セコマ",
      "shop": "convenience",
      "website": "https://www.seicomart.co.jp/"
@@ -2803,7 +2825,6 @@
     "name": "セブン-イレブン",
     "nameEn": "7-Eleven",
     "category": "shopping",
-    "address": "真狩村",
     "hours": "24/7",
     "sourceUrl": "https://www.openstreetmap.org/way/719569713",
     "osmType": "way",
@@ -2811,6 +2832,7 @@
     "tags": {
      "addr:city": "真狩村",
      "contact:phone": "+81-0136-45-2516",
+     "opening_hours": "24/7",
      "operator": "セブン-イレブン・ジャパン",
      "shop": "convenience",
      "website": "https://www.sej.co.jp/"
@@ -2834,6 +2856,7 @@
     "osmType": "way",
     "osmId": 720096719,
     "tags": {
+     "opening_hours": "Tu-Sa 09:00-17:00",
      "shop": "bakery"
     }
    }
@@ -2851,13 +2874,13 @@
     "name": "DCMニコット",
     "nameEn": "DCM nicot",
     "category": "shopping",
-    "address": "蘭越町",
     "hours": "Mo-Su,PH 09:00-20:00",
     "sourceUrl": "https://www.openstreetmap.org/way/740117507",
     "osmType": "way",
     "osmId": 740117507,
     "tags": {
      "addr:city": "蘭越町",
+     "opening_hours": "Mo-Su,PH 09:00-20:00",
      "operator": "DCMニコット",
      "phone": "+81-13-651-2700",
      "shop": "doityourself",
@@ -2920,7 +2943,6 @@
     "name": "DCM",
     "nameEn": "DCM",
     "category": "shopping",
-    "address": "倶知安町",
     "hours": "Mo-Su,PH 09:30-20:00",
     "sourceUrl": "https://www.openstreetmap.org/way/1092588423",
     "osmType": "way",
@@ -2928,6 +2950,7 @@
     "tags": {
      "addr:city": "倶知安町",
      "contact:phone": "+81-136-23-1496",
+     "opening_hours": "Mo-Su,PH 09:30-20:00",
      "shop": "doityourself",
      "website": "https://www.dcm-hc.co.jp/",
      "wheelchair": "yes"
@@ -2967,7 +2990,6 @@
     "name": "北海道クボタ",
     "nameEn": "Hokkaido Kubota",
     "category": "shopping",
-    "address": "倶知安町",
     "hours": "Apr-Oct 08:30-17:00 / Nov-Mar 09:00-17:00",
     "sourceUrl": "https://www.openstreetmap.org/way/1509246973",
     "osmType": "way",
@@ -2975,6 +2997,7 @@
     "tags": {
      "addr:city": "倶知安町",
      "contact:phone": "+81-136-22-0171",
+     "opening_hours": "Apr-Oct 08:30-17:00; Nov-Mar 09:00-17:00",
      "operator": "北海道クボタ",
      "shop": "agrarian",
      "website": "https://www.hokkaido-kubota.co.jp/"

@@ -1,6 +1,8 @@
 {
  "type": "FeatureCollection",
- "name": "niseko-kutchan-onsen",
+ "name": "niseko-onsen",
+ "license": "ODbL-1.0",
+ "attribution": "Contains information from OpenStreetMap, which is made available here under the Open Database License (ODbL). Copyright © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
  "features": [
   {
    "type": "Feature",
@@ -231,77 +233,6 @@
     "tags": {
      "amenity": "public_bath"
     }
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     140.641529,
-     42.849975
-    ]
-   },
-   "properties": {
-    "name": "Ikoi no Yujuku Iroha",
-    "nameEn": "Ikoi no Yujuku Iroha",
-    "category": "onsen",
-    "address": "Hokkaido Abuta-gun Niseko Town Niseko 477",
-    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
-    "description": "Surrounded by nature throughout the four seasons...\r\nEnjoy a blissful moment in the open-air bath where you can relax while feeling the seasons.",
-    "categoriesRaw": [
-     "ONSEN"
-    ],
-    "crowdStatus": 0,
-    "updatedAt": "2026-12-06T14:00:14.4773512Z"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     140.634568,
-     42.843885
-    ]
-   },
-   "properties": {
-    "name": "Niseko Annupuri Onsen Yushintei",
-    "nameEn": "Niseko Annupuri Onsen Yushintei",
-    "category": "onsen",
-    "address": "438 Niseko, Niseko-cho, Abuta-gun, Hokkaido",
-    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
-    "description": "The abundant spring water that gushes from Niseko Nanrei is 49°C.\r\nThis is a free-flowing hot spring that uses no water, chlorine, or circulation systems for the abundant source water.\r\nAt the end of the gentle slope leading to the open-air bath, the water melts richly and smoothly.\r\nYou can truly feel the power of pure natural hot spring water.",
-    "categoriesRaw": [
-     "ONSEN"
-    ],
-    "crowdStatus": 0,
-    "updatedAt": "2026-07-26T12:47:10.3811276Z"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     140.685279,
-     42.807963
-    ]
-   },
-   "properties": {
-    "name": "Niseko Station Onsen Kiranoyu",
-    "nameEn": "Niseko Station Onsen Kiranoyu",
-    "category": "onsen",
-    "address": "33 Chuo-dori, Niseko-cho, Abuta-gun, Hokkaido",
-    "sourceUrl": "https://platinumaps.jp/d/niseko-gourmet",
-    "description": "It is a day-trip hot spring facility with excellent access, just a 1-minute walk from JR Niseko Station, and is visited by many tourists in addition to Niseko townspeople.\r\nThe shop in Kiranoyu sells fresh vegetables harvested by farmers in the town that match the season, so please use it with the hot springs.\r\nThere is also a coin laundry on site. We look forward to your visit.\r\n\r\n< Tourism Promo Video> https://www.youtube.com/watch?v=lxqukoeqoCg <Niseko Town Audio Guide> https://www.smartguide.name/niseko-sg/guide/guide_detail.cfm?voice_data_id=3 < Tourism Model Course> https://www.niseko-ta.jp/model-course/article/morning-rafting-course/",
-    "categoriesRaw": [
-     "food",
-     "wi-fi",
-     "ONSEN"
-    ],
-    "crowdStatus": 0,
-    "updatedAt": "2026-07-13T08:27:16.833949Z"
    }
   }
  ]

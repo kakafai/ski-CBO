@@ -21,6 +21,7 @@ MIRRORS = [
 ]
 UA = "ski-CBO/1.0 (https://github.com/kakafai/ski-CBO)"
 
+# 一般 POI：觀景點 / 購物 / 溫泉
 QUERY = f"""
 [out:json][timeout:120];
 (
@@ -35,13 +36,27 @@ QUERY = f"""
 out center tags;
 """
 
+# 餐廳 / 咖啡店 / 酒吧（分開查，避免單一 query 過大而 timeout）
+FOOD_QUERY = f"""
+[out:json][timeout:120];
+(
+  node["amenity"~"^(restaurant|cafe|bar|pub|fast_food|food_court)$"]({BBOX});
+  way["amenity"~"^(restaurant|cafe|bar|pub|fast_food)$"]({BBOX});
+  relation["amenity"~"^(restaurant|cafe|bar|pub)$"]({BBOX});
+);
+out center tags;
+"""
+
 ODBL_ATTR = (
     "Contains information from OpenStreetMap, which is made available here under the "
     "Open Database License (ODbL). Copyright (c) OpenStreetMap contributors. "
     "https://www.openstreetmap.org/copyright"
 )
 
+FOOD_AMENITIES = ("restaurant", "cafe", "bar", "pub", "fast_food", "food_court")
+
 BUCKETS = {
+    "restaurants": lambda t: t.get("amenity") in FOOD_AMENITIES,
     "onsen": lambda t: t.get("amenity") in ("spa", "hot_spring", "public_bath")
                         or t.get("leisure") == "sauna",
     "viewspots": lambda t: t.get("tourism") in ("viewpoint", "attraction", "gallery",
@@ -73,11 +88,15 @@ def fetch(query):
 
 
 def main():
-    print("querying Overpass ...")
+    print("querying Overpass (general POI) ...")
     data = fetch(QUERY)
+    print("querying Overpass (restaurants) ...")
+    food = fetch(FOOD_QUERY)
+    # 合併兩個結果（同一個 element 可能在兩邊都出現，去重靠後面的 dedupe）
+    merged = list(data["elements"]) + list(food["elements"])
     buckets = {k: [] for k in BUCKETS}
 
-    for el in data["elements"]:
+    for el in merged:
         tags = el.get("tags") or {}
         if not tags:
             continue
@@ -107,7 +126,8 @@ def main():
                 "shop", "tourism", "leisure", "amenity", "natural", "cuisine",
                 "wheelchair", "stars", "operator", "phone", "website",
                 "contact:website", "contact:phone", "addr:city", "addr:place",
-                "description:zh", "description:en", "image")},
+                "description:zh", "description:en", "image", "opening_hours",
+                "takeaway", "outdoor_seating")},
         }
         props = {k: v for k, v in props.items() if v not in (None, "", [], {})}
         buckets[bucket].append({
@@ -117,11 +137,11 @@ def main():
         })
 
     for bucket, feats in buckets.items():
-        out = Path("data") / bucket / f"{bucket}.json"
+        out = Path("data") / bucket / "niseko.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps({
             "type": "FeatureCollection",
-            "name": f"niseko-kutchan-{bucket}",
+            "name": f"niseko-{bucket}",
             "license": "ODbL-1.0",
             "attribution": ODBL_ATTR,
             "features": feats,
