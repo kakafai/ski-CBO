@@ -2,6 +2,15 @@
 
 各雪場周邊的餐廳、溫泉、觀景點、購物點 GeoJSON 資料。
 
+目前只有 **二世古 / 倶知安 (Niseko / Kutchan)** 有資料。
+
+| 檔案 | 內容 | 數量 |
+|---|---|---|
+| `restaurants/niseko.json` | 餐廳、咖啡店、酒吧、居酒屋 | 194 |
+| `onsen/niseko.json` | 溫泉旅館、日歸溫泉、公衆浴池 | 11 |
+| `viewspots/niseko.json` | 展望台、公園、美術館、觀景設施 | 22 |
+| `shopping/niseko.json` | 便利店、特產店、藥妝店、滑雪用品 | 140 |
+
 ## 資料格式
 
 每個檔案為 `FeatureCollection`，每個 feature：
@@ -11,7 +20,9 @@
 - `properties.address`
 - `properties.hours`
 - `properties.sourceUrl`（原始資料來源連結）
-- `properties.osmType` / `osmId`（OSM 物件，可回溯到 openstreetmap.org）
+- `properties.tags`（原始 OSM tags）
+
+每個檔案頂層亦有 `license: "ODbL-1.0"` 同 `attribution` 欄位。
 
 ## 資料來源與授權 / Data sources and licence
 
@@ -32,34 +43,13 @@ contributors, available under the Open Database License (ODbL) 1.0. All
 derivative databases in this directory are distributed under the ODbL only
 (ODbL §4.4). The repository's source code is licensed separately under MIT.
 
-## 資料範圍 / Coverage
-
-目前只涵蓋 **北海道二世古 / 倶知安** 一帶：
-
-| 檔案 | 內容 |
-|---|---|
-| `viewspots/viewspots.json` | 觀景台、展望台、公園、美術館等 |
-| `shopping/shopping.json` | 便利店、特產店、精品店、滑雪用品店等 |
-| `onsen/onsen.json` | 溫泉旅館、日歸溫泉、公衆浴池 |
-| `restaurants/restaurants.json` | 餐廳、咖啡店、居酒屋 |
-
-## 其他來源 / Other sources
-
-| 來源 | 檔案 | 授權與署名要求 |
-|---|---|---|
-| OpenStreetMap（via Overpass API） | `viewspots/`, `shopping/`, `onsen/` | ODbL 1.0 — 見上 |
-| 手動整理 / manual curation | 個別 feature | MIT（由本項目創作） |
-
-## 抓取方式 / How this data was fetched
+## 抓取方式
 
 ```bash
-# Overpass API — OSM 資料
-curl -sS -X POST https://overpass-api.de/api/interpreter \
-  --data-urlencode 'data=[out:json];node["shop"](42.70,140.45,42.92,140.85);out center tags;' \
-  -H 'User-Agent: ski-CBO/1.0 (https://github.com/kakafai/ski-CBO)'
+python3 scripts/fetch_osm_niseko.py
 ```
 
 OSMF API 使用須知（https://operations.osmfoundation.org/policies/api/）：
-- 必須顯示 ODbL 授權聲明 ✅（見本檔）
+- 必須顯示 ODbL 授權聲明 ✅（見本檔，亦見每個 GeoJSON 內）
 - 必須用可識別嘅 User-Agent ✅
 - 最多 2 個下載 thread（腳本請自行節流）

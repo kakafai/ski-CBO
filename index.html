@@ -342,6 +342,97 @@ body.z15 .pin-label { display: block; }
   .drawer { width: calc(100vw - 24px); max-width: 360px; }
   .region-tabs { max-width: calc(100vw - 200px); }
 }
+
+/* 類別 chip 上的 POI 數量 */
+.chip-count {
+  font-size: 0.62rem;
+  background: var(--accent);
+  color: #000;
+  border-radius: 8px;
+  padding: 1px 5px;
+  font-weight: 700;
+  min-width: 16px;
+  display: inline-block;
+  text-align: center;
+}
+.cat-chip.active .chip-count { background: #000; color: var(--accent); }
+
+/* ODbL 署名 */
+.odbl-credit {
+  position: absolute;
+  bottom: 62px;
+  left: 10px;
+  z-index: 40;
+  font-size: 0.66rem;
+  color: var(--muted);
+  background: rgba(0,0,0,0.55);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+}
+.odbl-credit a { color: var(--accent); text-decoration: none; }
+
+/* 必食推介區塊 */
+.must-block {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+}
+.must-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.must-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.must-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.must-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.must-list li {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  padding-left: 16px;
+  position: relative;
+  color: var(--text);
+}
+.must-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 狀態提示（例如店舖暫停營業） */
+.status-block {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: rgba(248, 113, 113, 0.10);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #fca5a5;
+}
 </style>
 </head>
 <body>
@@ -362,13 +453,18 @@ body.z15 .pin-label { display: block; }
 </div>
 
 <div class="bottom-bar">
-  <button class="cat-chip active" data-cat="restaurants">🍽️ 餐廳</button>
-  <button class="cat-chip" data-cat="onsen">♨️ 溫泉</button>
-  <button class="cat-chip" data-cat="viewspots">📍 觀景點</button>
-  <button class="cat-chip" data-cat="shopping">🛍️ 購物</button>
+  <button class="cat-chip active" data-cat="restaurants">🍽️ 餐廳 <span class="chip-count" data-count="restaurants">–</span></button>
+  <button class="cat-chip" data-cat="onsen">♨️ 溫泉 <span class="chip-count" data-count="onsen">–</span></button>
+  <button class="cat-chip" data-cat="viewspots">📍 觀景點 <span class="chip-count" data-count="viewspots">–</span></button>
+  <button class="cat-chip" data-cat="shopping">🛍️ 購物 <span class="chip-count" data-count="shopping">–</span></button>
 </div>
 
 <div class="hint" id="hint">距離：-- m</div>
+
+  <div class="odbl-credit">
+    資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者 ·
+    <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>
+  </div>
 
 <div class="empty-state" id="empty" style="display:none;">載入中…</div>
 
@@ -406,6 +502,16 @@ body.z15 .pin-label { display: block; }
           <span class="field-text" id="dExtra">類型：—</span>
         </div>
         <div class="tags-row" id="dTags"></div>
+        <div class="status-block" id="dStatusBlock" style="display:none;">
+          <span id="dStatusText"></span>
+        </div>
+        <div class="must-block" id="dMustBlock" style="display:none;">
+          <div class="must-head">
+            <span class="must-title">⭐ 必食推介</span>
+            <span class="must-sub" id="dMustNote"></span>
+          </div>
+          <ul class="must-list" id="dMustList"></ul>
+        </div>
         <div class="divider"></div>
         <div class="field-row">
           <span class="field-icon">📊</span>
@@ -463,47 +569,73 @@ let currentRegion = 'niseko';
 let currentCat = 'restaurants';
 let cachedData = null;
 
+// 必食推介資料來源（官方網站／倶知安町官方飲食店指南）：
+//   The Barn: https://nisekobarn.com
+//   KAMIMURA: https://h856800.gorp.jp
+//   鮨 花吉: https://niseko-hanayoshi.com/cuisine/
+//   Bang-Bang & Bang 2: https://nisekobangbang.com + menu PDFs (ippin/kushi/osusume/sashimi)
+//   手打蕎麦いちむら: http://www.niseko-ichimura.jp/menu_english.html
+//   そば処おおはし: https://www.niseko-ta.jp/resorts-eat/7609/
+//   Niseko Pizza: https://www.powderlife.com/blog/niseko-pizza/
+//   Ezo Seafood: https://ezoseafoods.com/ja
+//   Rin: https://niseko-rin.com/
+//   Long Tan: https://www.longtang141002.com/
+//   Niseko Sakura: https://niseko-sakura-hokkaidou.com/course/
+//   ニセコ高橋牧場 マンドリアーノ: https://niseko-takahashi.jp/mandriano
+//   ニセコ高橋牧場レストラン プラティーヴォ: https://www.foodniseko.com/
+//   ニセコフロマージュ: https://www.niseko-cheese.co.jp/
+//   玄天カフェ: https://gentemstick.com/pages/gentem-cafe
+//   Green Farm Deli Cafe Roaster: https://www.greenfarmcafe.com/menu-1
+//   Taj Mahal: https://www.tajmahalgroup.com/ja/menu/niseko-hirafu/
+//   Wild Bills: https://www.powderlife.com/ + nisekosnow.net
+//   鳥松: https://kutchantown.com/inshoku/torimatsu.html
+//   望羊荘: https://kutchantown.com/inshoku/bouyou.html
+
 // ⭐ 必食推介（來源：fuyuski.co 27間指南、hokkaido.world-tours 美食地圖、
 //    snowpak、zekkeicollection 2025-26 restaurant list 等 cross-reference）
 const FEATURED = [
-  { n: ['The Barn'], note: 'No.1 必食！壁爐配北海道牛，冬天限定' },
-  { n: ['KAMIMURA'], note: '前米芝蓮一星，法日融合 fine dining' },
-  { n: ['ICOR NISEKO'], note: '東京米芝蓮星廚主理北意大利菜，得12個位' },
-  { n: ['鮨 花吉'], note: 'Niseko 町高分壽司店，慶祝首選' },
-  { n: ['Tozanken'], note: '旭川系豚骨拉麵，份量大，纜車站附近' },
-  { n: ['Otsukisama'], note: '濃味「惡魔拉麵」＋居酒屋小食，開到夜深' },
-  { n: ['Bang-Bang & Bang 2'], note: 'Hirafu 深夜拉麵名店' },
-  { n: ['ラーメンさんぱち'], note: '札幌老字號味噌拉麵' },
-  { n: ['Ramen Dining Five Elements Powered by IPPUDO'], note: '一風堂旗下五元素拉麵' },
-  { n: ['成吉思汗のときわ'], note: '俱知安成吉思汗烤羊肉名店' },
-  { n: ['Niseko Jingisukan'], note: '成吉思汗烤肉專門店' },
-  { n: ['手打蕎麦いちむら'], note: '手打蕎麥，本地人推薦' },
-  { n: ['そば処おおはし', 'Soba Õhashi'], note: '手打蕎麥名店' },
-  { n: ['Niseko Pizza', 'Niseko Pizza 倶知安店'], note: 'Hirafu 人氣薄餅' },
-  { n: ['Ezo Seafood'], note: '北海道中央市場每日直送海鮮' },
-  { n: ['Rin'], note: '木屋風家常日本料理，溫馨細店' },
-  { n: ['比羅夫坂'], note: 'Chalet Ivy 內，日式家常菜到創意 pizza' },
-  { n: ['Long Tan'], note: 'Hirafu 人氣亞洲菜' },
-  { n: ['Yakiniku Shunkoen'], note: '高級燒肉，北海道和牛' },
-  { n: ['Niseko Sakura'], note: '藥膳火鍋配北海道和牛' },
-  { n: ['Niseko Takahashi Dairy Farm Milk Kobo', 'Niseko Takahashi Dairy Farm Milk Kobo View Plaza Store'], note: '必去！新鮮牛奶甜品／雪糕' },
-  { n: ['MANDRIANO Niseko Takahashi Dairy Farm', 'ニセコ高橋牧場 マンドリアーノ'], note: '高橋牧場餐廳，即製芝士料理' },
-  { n: ['Niseko Takahashi Dairy Farm Restaurant PRATIVO', 'ニセコ高橋牧場レストラン プラティーヴォ'], note: '高橋牧場意大利餐廳' },
-  { n: ['ニセコフロマージュ', 'Niseko Cheese Factory'], note: '必買芝士蛋糕！' },
-  { n: ['NISEKO CACAO CROWN'], note: 'bean-to-bar 巧克力名店' },
-  { n: ['玄天カフェ'], note: '倉庫改建 cafe，自家烘焙' },
-  { n: ['Green Farm Deli Cafe Roaster'], note: '早餐熱點，8:30 前到' },
-  { n: ['Taj Mahal'], note: '印度菜 Halal，平價救星' },
-  { n: ['Wild Bills'], note: '現場音樂，Niseko 夜生活代表' },
-  { n: ["Toshiro's Bar"], note: '傳奇調酒師，世界級 whisky/gin' },
-  { n: ['Niseko Tap Room'], note: '北海道手工啤酒' },
-  { n: ['Ebisu tei'], note: '老牌居酒屋，本地教練聚腳點' },
-  { n: ['鳥松'], note: '俱知安燒鳥老店' },
-  { n: ['回転寿司 羊蹄丸'], note: '本地人迴轉壽司' },
-  { n: ['望羊荘'], note: '俱知安老字號中華料理' }
+  {"n": ["The Barn"], "note": "No.1 必食！壁爐配北海道牛，冬天限定", "must": ["富良野和牛フィレ肉", "鹿肉のストリップロイン", "厚岸産牡蠣", "チョコレートフォンダン"]},
+  {"n": ["KAMIMURA"], "note": "前米芝蓮一星，法日融合 fine dining", "must": ["シェフ・デギュスタシオンコース ¥19,800（6品）", "完熟のトマト・アイコのガスパチョ", "きゅうりのソルベ"]},
+  {"n": ["鮨 花吉"], "note": "Niseko 町高分壽司店，慶祝首選", "must": ["花コース ¥16,500（旬のお刺身盛り合わせ・焼き魚・茶碗蒸し・花吉オリジナル海鮮サラダ・旬の握り6貫）", "雪コース ¥11,000（旬の握り10貫・茶碗蒸し・海鮮サラダ）", "握りコース ¥22,000（冬季）", "おまかせコース ¥33,000／年末年始 ¥38,500"]},
+  {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近"},
+  {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深"},
+  {"n": ["Bang-Bang & Bang 2"], "note": "Hirafu 深夜拉麵名店", "must": ["備長炭燒鳥各種", "備長炭燒魚各種"]},
+  {"n": ["ラーメンさんぱち"], "note": "札幌老字號味噌拉麵"},
+  {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店"},
+  {"n": ["手打蕎麦いちむら"], "note": "手打蕎麥，本地人推薦", "must": ["二八蕎麦 ¥950（せいろ・80% 蕎麦粉）", "鴨南蛮そば ¥2,500", "鴨葱せいろ ¥2,500", "牡蠣そば ¥2,500（冬季限定）", "野菜天ぷらそば ¥1,700"]},
+  {"n": ["そば処おおはし"], "note": "手打蕎麥名店", "must": ["ごまそば（胡麻蕎麥）", "韃靼そば（山菜蕎麥）", "2色もり", "かきあげそば", "落葉キノコそば（季節限定）"]},
+  {"n": ["Niseko Pizza"], "note": "Hirafu 人氣薄餅", "must": ["Signature thin & crispy wood-fired pizza（自家番茄醬 + 自製 mozzarella blend）", "自家製番茄醬（北海道新鮮番茄）", "甜點 pizza"]},
+  {"n": ["Ezo Seafood"], "note": "北海道中央市場每日直送海鮮", "must": ["うにの盆「うに」（一級）75g ¥27,500", "タラバガニの足（4本）¥22,000", "Edomae Sushi Collection ¥20,000（signature）", "Sashimi Omakase Platter ¥27,500", "Bluefin Tuna Sushi Tasting ¥24,000"]},
+  {"n": ["Rin"], "note": "木屋風家常日本料理，溫馨細店"},
+  {"n": ["比羅夫坂"], "note": "Chalet Ivy 內，日式家常菜到創意 pizza"},
+  {"n": ["Long Tan"], "note": "Hirafu 人氣亞洲菜", "must": ["上海わんたん（10個）", "小籠包", "ジャージャー麺"]},
+  {"n": ["Niseko Sakura"], "note": "藥膳火鍋配北海道和牛", "must": ["薬膳スープの火鍋・しゃぶしゃぶ（48小時熬製湯底 + 10+ 漢方）", "SAKURA Course ¥27,500（生雲丹・松坂牛・白老牛・黒豚の火鍋）", "TSUBAKI Course ¥19,800（海鮮盛合せ・白老牛2種・黒豚の火鍋）", "MOMIJI Course ¥13,200（刺身盛合せ・黒豚2種・知床地鶏の火鍋）", "YUKI Course ¥9,680／KIWAMI ¥38,500"]},
+  {"n": ["ニセコ高橋牧場 マンドリアーノ"], "note": "高橋牧場餐廳，即製芝士料理", "must": ["マルゲリータ ¥1,450", "4種チーズのピザ ¥1,780", "スモークチーズとサラミのピザ ¥1,800"]},
+  {"n": ["ニセコ高橋牧場レストラン プラティーヴォ"], "note": "高橋牧場意大利餐廳", "must": ["An’nupuri Course ¥12,000（ニシンのマリネ・真鱈のカルパッチョ・鴨肉のロティ・ビーツのスープ・ホタテ）", "Mune Yotei Course ¥18,000（牛サーロインのロティ・カカオクラウンのショコラテリーヌ）"]},
+  {"n": ["ニセコフロマージュ"], "note": "必買芝士蛋糕！", "must": ["工房特製チーズトースト（カチョカバロ「芽吹」）", "カマンベールソフトクリーム（春秋限定）", "ブルーチーズソフトクリーム（冬限定）", "飲めるチーズ「のむチーズ」", "小樽アンリス collaboration pudding"]},
+  {"n": ["玄天カフェ"], "note": "東南亞菜餐廳（非 cafe）"},
+  {"n": ["Green Farm Deli Cafe Roaster"], "note": "早餐熱點，8:30 前到", "must": ["Green Farm Big Breakfast ¥2,400", "柚子オランデーズソースのエッグベネディクト ¥2,350", "Wagyu Wasabi Burger ¥2,650", "牛肉ラグーのボロネーゼ", "フィッシュ＆チップス ¥2,350"]},
+  {"n": ["Taj Mahal"], "note": "印度菜 Halal，平價救星", "must": ["タージスペシャルチキン ¥2,640", "チキンティッカマサラ ¥2,904", "バターチキン ¥2,904", "プレーンナン ¥770／バターナン ¥990", "マサラチャイ ¥660／ラッシー ¥770／マンゴーラッシー ¥935", "lamb curries ¥2,530–¥4,125"]},
+  {"n": ["Wild Bills"], "note": "現場音樂，Niseko 夜生活代表", "status": "⚠️ 2025年3月火災燒毀，未見重開 — 暫時唔建議前往"},
+  {"n": ["Toshiro's Bar"], "note": "傳奇調酒師，世界級 whisky/gin"},
+  {"n": ["Niseko Tap Room"], "note": "北海道手工啤酒"},
+  {"n": ["Ebisu tei"], "note": "老牌居酒屋，本地教練聚腳點"},
+  {"n": ["鳥松"], "note": "俱知安燒鳥老店", "must": ["焼き鳥各種（2本）", "焼き魚各種", "お茶漬け各種"]},
+  {"n": ["回転寿司 羊蹄丸"], "note": "本地人迴轉壽司"},
+  {"n": ["望羊荘"], "note": "俱知安老字號中華料理", "must": ["紅生姜のかき揚げ だし巻き玉子 茶碗蒸し チャーシューチーズ焼き ヤゲン唐揚げ"]}
 ];
 const FEATURED_MAP = {};
-FEATURED.forEach(f => f.n.forEach(n => { FEATURED_MAP[n] = f.note; }));
+FEATURED.forEach(f => f.n.forEach(n => { FEATURED_MAP[n] = f; }));
+
+// ── POI counts per category (read once from the loaded FeatureCollection) ──
+const counts = {};
+function updateChipCounts() {
+  document.querySelectorAll('.chip-count').forEach(el => {
+    const cat = el.dataset.count;
+    const n = counts[cat];
+    el.textContent = n === undefined ? '–' : (n > 0 ? n : '0');
+  });
+}
 
 const CAT_META = {
   restaurants: { icon: '🍽️', label: '餐廳' },
@@ -522,6 +654,11 @@ const dHours = document.getElementById('dHours');
 const dPhone = document.getElementById('dPhone');
 const dWebsite = document.getElementById('dWebsite');
 const dExtra = document.getElementById('dExtra');
+const dMustBlock = document.getElementById('dMustBlock');
+const dStatusBlock = document.getElementById('dStatusBlock');
+const dStatusText = document.getElementById('dStatusText');
+const dMustList = document.getElementById('dMustList');
+const dMustNote = document.getElementById('dMustNote');
 const dTags = document.getElementById('dTags');
 const dSource = document.getElementById('dSource');
 const dDistance = document.getElementById('dDistance');
@@ -574,6 +711,8 @@ function renderMarkers(data) {
     features = features.filter(f => !!FEATURED_MAP[(f.properties || {}).name]);
   }
   const meta = CAT_META[currentCat] || { icon: '📍' };
+  counts[currentCat] = features.length;
+  updateChipCounts();
   features.forEach(f => {
     const c = f.geometry.coordinates;
     const p = f.properties || {};
@@ -653,6 +792,33 @@ function openDrawer(f) {
     el.textContent = t;
     dTags.appendChild(el);
   });
+
+  // ⚠️ 狀態提示（例如店舖暫停營業／已結業）
+  const feat0 = FEATURED_MAP[p.name];
+  if (feat0 && feat0.status) {
+    dStatusText.textContent = feat0.status;
+    dStatusBlock.style.display = 'block';
+  } else {
+    dStatusBlock.style.display = 'none';
+    dStatusText.textContent = '';
+  }
+
+  // ⭐ 必食推介（編輯精選，只在推薦名單內的店出現）
+  const feat = feat0;
+  if (feat && feat.must && feat.must.length) {
+    dMustNote.textContent = feat.note || '';
+    dMustList.innerHTML = '';
+    feat.must.forEach(dish => {
+      const li = document.createElement('li');
+      li.textContent = dish;
+      dMustList.appendChild(li);
+    });
+    dMustBlock.style.display = 'block';
+  } else {
+    dMustBlock.style.display = 'none';
+    dMustList.innerHTML = '';
+    dMustNote.textContent = '';
+  }
 
   dSource.textContent = '來源：' + (p.source || 'OpenStreetMap (ODbL)');
 
