@@ -384,10 +384,6 @@ body.z15 .pin-label { display: block; }
           <h2 id="dName">未命名</h2>
           <span class="category-badge" id="dCategory">餐廳</span>
         </div>
-        <div class="field-row" id="dNoteRow" style="display:none;">
-          <span class="field-icon">⭐</span>
-          <span class="field-text" id="dNote" style="color:var(--accent-dark); font-weight:700;"></span>
-        </div>
         <div class="divider"></div>
         <div class="field-row">
           <span class="field-icon">📍</span>
@@ -617,15 +613,6 @@ function openDrawer(f) {
   dTitle.textContent = (meta.label || '詳情') + '詳情';
   dName.textContent = p.name || '未命名';
   dCategory.textContent = meta.label || p.category || '未知';
-  // ⭐ 必食推介說明
-  const featNote = currentCat === 'restaurants' ? FEATURED_MAP[p.name] : null;
-  const noteRow = document.getElementById('dNoteRow');
-  if (featNote) {
-    document.getElementById('dNote').textContent = featNote;
-    noteRow.style.display = 'flex';
-  } else {
-    noteRow.style.display = 'none';
-  }
   dAddress.textContent = '地址：' + (p.address || '—');
   dHours.textContent = '營業時間：' + (p.hours || '—');
 
