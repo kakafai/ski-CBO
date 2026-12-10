@@ -574,26 +574,30 @@ let cachedData = null;
 //   KAMIMURA: https://h856800.gorp.jp
 //   鮨 花吉: https://niseko-hanayoshi.com/cuisine/
 //   Tozanken: https://nisekoaccommodation-berg.com/ramen-tozanken/
-//   Otsukisama: https://360niseko.com/news/otsukisama-devil-ramen/ + experienceniseko.com/restaurants-bars/otsukisama-bar-moon
+//   Otsukisama: https://www.moon-kikaku.com/moon_hirafu + https://mirucollection.com/jp/news/1600/ + experienceniceko.com
 //   Bang-Bang & Bang 2: https://nisekobangbang.com + menu PDFs (ippin/kushi/osusume/sashimi)
+//   ラーメンさんぱち: http://kutchantown.com/inshoku/sanpachi.html
 //   成吉思汗のときわ: https://niseko-yoteizan.com/menu/
 //   手打蕎麦いちむら: http://www.niseko-ichimura.jp/menu_english.html
 //   そば処おおはし: https://www.niseko-ta.jp/resorts-eat/7609/
 //   Niseko Pizza: https://www.powderlife.com/blog/niseko-pizza/
 //   Ezo Seafood: https://ezoseafoods.com/ja
 //   Rin: https://www.niseko-rin.com/menu.html （2025年季官方菜單圖片，交叉驗證 2 遍）
+//   比羅夫坂: https://chaletivy.com/ja/hirafu/dining/hirafuzaka/（密碼保護）+ Rakuten Travel 相片標題 + ameblo 部落格
 //   Long Tan: https://www.longtang141002.com/
 //   Niseko Sakura: https://niseko-sakura-hokkaidou.com/course/
 //   ニセコ高橋牧場 マンドリアーノ: https://niseko-takahashi.jp/mandriano
 //   ニセコ高橋牧場レストラン プラティーヴォ: https://www.foodniseko.com/
 //   ニセコフロマージュ: https://www.niseko-cheese.co.jp/
-//   玄天カフェ: https://gentemstick.com/pages/gentem-cafe
+//   玄天カフェ: https://photogourmet.livedoor.biz/archives/50385453.html（2006年造訪，EUC-JP）+ BLUER 2013-11-12 報道
 //   Green Farm Deli Cafe Roaster: https://www.greenfarmcafe.com/menu-1
 //   Taj Mahal: https://www.tajmahalgroup.com/ja/menu/niseko-hirafu/
 //   Wild Bills: https://www.powderlife.com/ + nisekosnow.net
-//   Toshiro's Bar: https://sansuiniseko.com/ja/drink-dine/toshiros-bar/
-//   Ebisu tei: https://www.experienceniseko.com/restaurants-bars/ebisu-tei
+//   Toshiro's Bar: https://web.archive.org/web/20180805215719/toshiros-bar.com/（原官網網域已過期）+ sansuiniseko.com
+//   Niseko Tap Room: https://experienceniseko.com + nisekotaproom 官方 blog + Instagram
+//   Ebisu tei: http://kutchantown.com/inshoku/ebisu.html（官方 おすすめメニュー）+ TableCheck
 //   鳥松: https://kutchantown.com/inshoku/torimatsu.html
+//   回転寿司 羊蹄丸: http://kutchantown.com/inshoku/youteimaru.html（官方 おすすめメニュー）
 //   望羊荘: https://kutchantown.com/inshoku/bouyou.html
 
 // ⭐ 必食推介（來源：fuyuski.co 27間指南、hokkaido.world-tours 美食地圖、
@@ -603,30 +607,30 @@ const FEATURED = [
   {"n": ["KAMIMURA"], "note": "前米芝蓮一星，法日融合 fine dining", "must": ["シェフ・デギュスタシオンコース ¥19,800（6品）", "完熟のトマト・アイコのガスパチョ", "きゅうりのソルベ"]},
   {"n": ["鮨 花吉"], "note": "Niseko 町高分壽司店，慶祝首選", "must": ["花コース ¥16,500（旬のお刺身盛り合わせ・焼き魚・茶碗蒸し・花吉オリジナル海鮮サラダ・旬の握り6貫）", "雪コース ¥11,000（旬の握り10貫・茶碗蒸し・海鮮サラダ）", "握りコース ¥22,000（冬季）", "おまかせコース ¥33,000／年末年始 ¥38,500"]},
   {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近", "must": ["ラーメン", "正油ラーメン（濃厚ダブルスープ（魚介＋豚骨/鶏ガラ））", "海鮮ラーメン（季節限定・北海道魚介たっぷり）", "ジンギスカンラーメン（ラム肉入り）", "ジャンボラーメン（ライスはマスト）"]},
-  {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深", "must": ["Devil Ramen Level 1（惡魔拉麵，辣椒有 Level 1-20）", "Devil Ramen Level 7（完成可上牆留名）", "Devil Ramen Level 8 / Level 20（極度挑戰）", "Juicy Karaage（炸雞）", "Chili Devils / Chili Densetsu（招牌辣味菜）"]},
+  {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深", "must": ["鬼ラーメン（辛味噌ラーメン・辛さ自由選）", "餃子", "シーフード"]},
   {"n": ["Bang-Bang & Bang 2"], "note": "Hirafu 深夜拉麵名店", "must": ["備長炭燒鳥各種", "備長炭燒魚各種"]},
-  {"n": ["ラーメンさんぱち"], "note": "札幌老字號味噌拉麵"},
+  {"n": ["ラーメンさんぱち"], "note": "札幌老字號味噌拉麵", "must": ["味噌ラーメン（70%以上 客人點呢款）", "さんぱち野菜ラーメン", "醤油ラーメン"]},
   {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店", "must": ["北海道産白老牛シャトーブリアン", "北海道産白老牛ヒレ", "北海道産白老牛サーロイン ステーキカット", "白老牛厚切り赤身", "白老牛厚切りイチボ", "白老牛特上カルビ"]},
   {"n": ["手打蕎麦いちむら"], "note": "手打蕎麥，本地人推薦", "must": ["二八蕎麦 ¥950（せいろ・80% 蕎麦粉）", "鴨南蛮そば ¥2,500", "鴨葱せいろ ¥2,500", "牡蠣そば ¥2,500（冬季限定）", "野菜天ぷらそば ¥1,700"]},
   {"n": ["そば処おおはし"], "note": "手打蕎麥名店", "must": ["ごまそば（胡麻蕎麥）", "韃靼そば（山菜蕎麥）", "2色もり", "かきあげそば", "落葉キノコそば（季節限定）"]},
   {"n": ["Niseko Pizza"], "note": "Hirafu 人氣薄餅", "must": ["Signature thin & crispy wood-fired pizza（自家番茄醬 + 自製 mozzarella blend）", "自家製番茄醬（北海道新鮮番茄）", "甜點 pizza"]},
   {"n": ["Ezo Seafood"], "note": "北海道中央市場每日直送海鮮（已轉外帶專門店）", "must": ["うにの盆「うに」（一級）75g ¥27,500", "タラバガニの足（4本）¥22,000", "Edomae Sushi Collection ¥20,000（signature）", "Sashimi Omakase Platter ¥27,500", "Bluefin Tuna Sushi Tasting ¥24,000"]},
   {"n": ["Rin"], "note": "木屋風家常日本料理，溫馨細店", "must": ["豆腐サラダ(ゴマドレッシング)（¥1200）", "りんサラダ（¥1200）", "サーモンカルパッチョ（¥1600）", "炙りしめサバ（¥1600）", "とり天 九州風（¥1200）", "スパイシーから揚げ 韓国風 Sp（¥1200）", "とりのから揚げ Sp（¥1000）", "すき鍋（¥4000）", "カキフライ（¥1000）", "焼カマンベール（¥1500）", "手羽先　1本（¥350）", "いか焼（¥1500）", "北海道産 ほっけ（¥2200）", "ぶりかま焼（¥2500）", "サーモンいくら丼（¥3000）", "炙りサーモン丼（¥2500）", "チョコレートブラウニー（¥900）"]},
-  {"n": ["比羅夫坂"], "note": "Chalet Ivy 內，日式家常菜到創意 pizza"},
+  {"n": ["比羅夫坂"], "note": "Chalet Ivy 內，日式家常菜到創意 pizza", "must": ["Lサイズピザ ¥2,500＋税（昼食 +¥300 飲料/甜品）", "ジンギスカン定食", "ヘルシーコース"]},
   {"n": ["Long Tan"], "note": "Hirafu 人氣亞洲菜", "must": ["上海わんたん（10個）", "小籠包", "ジャージャー麺"]},
   {"n": ["Niseko Sakura"], "note": "藥膳火鍋配北海道和牛", "must": ["薬膳スープの火鍋・しゃぶしゃぶ（48小時熬製湯底 + 10+ 漢方）", "SAKURA Course ¥27,500（生雲丹・松坂牛・白老牛・黒豚の火鍋）", "TSUBAKI Course ¥19,800（海鮮盛合せ・白老牛2種・黒豚の火鍋）", "MOMIJI Course ¥13,200（刺身盛合せ・黒豚2種・知床地鶏の火鍋）", "YUKI Course ¥9,680／KIWAMI ¥38,500"]},
   {"n": ["ニセコ高橋牧場 マンドリアーノ"], "note": "高橋牧場餐廳，即製芝士料理", "must": ["マルゲリータ ¥1,450", "4種チーズのピザ ¥1,780", "スモークチーズとサラミのピザ ¥1,800"]},
   {"n": ["ニセコ高橋牧場レストラン プラティーヴォ"], "note": "高橋牧場意大利餐廳", "must": ["An’nupuri Course ¥12,000（ニシンのマリネ・真鱈のカルパッチョ・鴨肉のロティ・ビーツのスープ・ホタテ）", "Mune Yotei Course ¥18,000（牛サーロインのロティ・カカオクラウンのショコラテリーヌ）"]},
   {"n": ["ニセコフロマージュ"], "note": "必買芝士蛋糕！", "must": ["工房特製チーズトースト（カチョカバロ「芽吹」）", "カマンベールソフトクリーム（春秋限定）", "ブルーチーズソフトクリーム（冬限定）", "飲めるチーズ「のむチーズ」", "小樽アンリス collaboration pudding"]},
-  {"n": ["玄天カフェ"], "note": "東南亞菜餐廳（非 cafe）"},
+  {"n": ["玄天カフェ"], "note": "⚠️ 東南亞菜餐廳（原置於 GENTEMSTICK 蒙古包的ゲール內）—— **已結業**", "must": ["イカのルイベ（絶対頼んで欲しい）", "生春巻き", "タイ風ご飯（ガパオ風・目玉焼き）", "パッタイ", "豚肉ともやしのナンプラー炒め", "チャーシューと味玉のサラダ風", "北海道の特大コロッケ"], "status": "⚠️ 2013年冬季後已結業，未見復業 — 唔建議前往"},
   {"n": ["Green Farm Deli Cafe Roaster"], "note": "早餐熱點，8:30 前到", "must": ["Green Farm Big Breakfast ¥2,400", "柚子オランデーズソースのエッグベネディクト ¥2,350", "Wagyu Wasabi Burger ¥2,650", "牛肉ラグーのボロネーゼ", "フィッシュ＆チップス ¥2,350"]},
   {"n": ["Taj Mahal"], "note": "印度菜 Halal，平價救星", "must": ["タージスペシャルチキン ¥2,640", "チキンティッカマサラ ¥2,904", "バターチキン ¥2,904", "プレーンナン ¥770／バターナン ¥990", "マサラチャイ ¥660／ラッシー ¥770／マンゴーラッシー ¥935", "lamb curries ¥2,530–¥4,125"]},
   {"n": ["Wild Bills"], "note": "🔥 場地已燒毀 — 呢間可能已經唔應該喺推薦名單入面", "status": "⚠️ 2025年3月火災燒毀，未見重開 — 暫時唔建議前往"},
-  {"n": ["Toshiro's Bar"], "note": "傳奇調酒師，世界級 whisky/gin", "must": ["Signs（自製 SIGNATURE 調酒）", "日本高級 bar technique 調酒（Whisky / Gin）"]},
-  {"n": ["Niseko Tap Room"], "note": "北海道手工啤酒"},
-  {"n": ["Ebisu tei"], "note": "老牌居酒屋，本地教練聚腳點", "must": ["おでん（大鍋で煮込む日本の冬の定番・肉巻・-roll cabbage・大根・煮卵など）", "新鮮な刺身（季節の sashimi）", "日本のハイ肉类（Japanese hot pot / hochpotch）"]},
+  {"n": ["Toshiro's Bar"], "note": "⚠️ 已搬遷到 SANSUI NISEKO 1F（5-32 Niseko Hirafu 1-jo 4-chome）；前官網網域已過期被賭博垃圾站佔用", "must": ["TOSHIRO'S Tonic ¥1,300（Gin・Ginger Syrup・Tonic）", "Ginger Gimlet ¥1,300（2014 Beefeater Global Bartender Competition 日本區第20）", "HEART BAND（Keio Plaza Hotel Sapporo Cocktail Award 2008 Grand Prix）", "Espresso Martini ¥1,500", "Pure Malt Taketsuru 17Y ¥1,500（Nikka 世界威士忌大賽 2018 冠軍）", "スモークカクテル（玻璃罩上煙，約 10 年signature呈現）"]},
+  {"n": ["Niseko Tap Room"], "note": "北海道手工啤酒", "must": ["自慢のチキン（rotisserie 烤雞）", "ホームメイドのスモークサーモン", "ソーセージ", "野菜のピクルス", "Niseko Pale Ale（最受歡迎）¥750 / large ¥1,300", "Niseko Beer Belgain Ale / IPA / Porter"]},
+  {"n": ["Ebisu tei"], "note": "老牌居酒屋，本地教練聚腳點", "must": ["牛もつ鍋", "おでん（冬季のみ）", "〆サバ", "若鳥から揚げ", "Ju-Ju-鉄板"]},
   {"n": ["鳥松"], "note": "俱知安燒鳥老店", "must": ["焼き鳥各種（2本）", "焼き魚各種", "お茶漬け各種"]},
-  {"n": ["回転寿司 羊蹄丸"], "note": "本地人迴轉壽司"},
+  {"n": ["回転寿司 羊蹄丸"], "note": "本地人迴轉壽司", "must": ["平日限定マグロ三昧", "自家製しめさば", "炙りトロサーモン", "季節のサラダ"]},
   {"n": ["望羊荘"], "note": "俱知安老字號中華料理", "must": ["紅生姜のかき揚げ だし巻き玉子 茶碗蒸し チャーシューチーズ焼き ヤゲン唐揚げ"]}
 ];
 const FEATURED_MAP = {};
