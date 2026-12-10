@@ -574,6 +574,7 @@ let cachedData = null;
 //   KAMIMURA: https://h856800.gorp.jp
 //   鮨 花吉: https://niseko-hanayoshi.com/cuisine/
 //   Tozanken: https://nisekoaccommodation-berg.com/ramen-tozanken/
+//   Otsukisama: https://360niseko.com/news/otsukisama-devil-ramen/ + experienceniseko.com/restaurants-bars/otsukisama-bar-moon
 //   Bang-Bang & Bang 2: https://nisekobangbang.com + menu PDFs (ippin/kushi/osusume/sashimi)
 //   成吉思汗のときわ: https://niseko-yoteizan.com/menu/
 //   手打蕎麦いちむら: http://www.niseko-ichimura.jp/menu_english.html
@@ -590,6 +591,8 @@ let cachedData = null;
 //   Green Farm Deli Cafe Roaster: https://www.greenfarmcafe.com/menu-1
 //   Taj Mahal: https://www.tajmahalgroup.com/ja/menu/niseko-hirafu/
 //   Wild Bills: https://www.powderlife.com/ + nisekosnow.net
+//   Toshiro's Bar: https://sansuiniseko.com/ja/drink-dine/toshiros-bar/
+//   Ebisu tei: https://www.experienceniseko.com/restaurants-bars/ebisu-tei
 //   鳥松: https://kutchantown.com/inshoku/torimatsu.html
 //   望羊荘: https://kutchantown.com/inshoku/bouyou.html
 
@@ -599,15 +602,15 @@ const FEATURED = [
   {"n": ["The Barn"], "note": "No.1 必食！壁爐配北海道牛，冬天限定", "must": ["富良野和牛フィレ肉", "鹿肉のストリップロイン", "厚岸産牡蠣", "チョコレートフォンダン"]},
   {"n": ["KAMIMURA"], "note": "前米芝蓮一星，法日融合 fine dining", "must": ["シェフ・デギュスタシオンコース ¥19,800（6品）", "完熟のトマト・アイコのガスパチョ", "きゅうりのソルベ"]},
   {"n": ["鮨 花吉"], "note": "Niseko 町高分壽司店，慶祝首選", "must": ["花コース ¥16,500（旬のお刺身盛り合わせ・焼き魚・茶碗蒸し・花吉オリジナル海鮮サラダ・旬の握り6貫）", "雪コース ¥11,000（旬の握り10貫・茶碗蒸し・海鮮サラダ）", "握りコース ¥22,000（冬季）", "おまかせコース ¥33,000／年末年始 ¥38,500"]},
-  {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近", "must": ["正油ラーメン（濃厚ダブルスープ：魚介＋豚骨・鶏ガラ）", "海鮮ラーメン（季節限定・北海道の魚介たっぷり）", "ジンギスカンラーメン（ラム肉入り）", "ジャンボラーメン（ライスはマスト）"]},
-  {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深"},
+  {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近", "must": ["ラーメン", "正油ラーメン（濃厚ダブルスープ（魚介＋豚骨/鶏ガラ））", "海鮮ラーメン（季節限定・北海道魚介たっぷり）", "ジンギスカンラーメン（ラム肉入り）", "ジャンボラーメン（ライスはマスト）"]},
+  {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深", "must": ["Devil Ramen Level 1（惡魔拉麵，辣椒有 Level 1-20）", "Devil Ramen Level 7（完成可上牆留名）", "Devil Ramen Level 8 / Level 20（極度挑戰）", "Juicy Karaage（炸雞）", "Chili Devils / Chili Densetsu（招牌辣味菜）"]},
   {"n": ["Bang-Bang & Bang 2"], "note": "Hirafu 深夜拉麵名店", "must": ["備長炭燒鳥各種", "備長炭燒魚各種"]},
   {"n": ["ラーメンさんぱち"], "note": "札幌老字號味噌拉麵"},
-  {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店", "must": ["厳選ヒレ・特選シャトーブリアン（白老牛 ¥9,900）", "北海道産白老牛ヒレ（¥6,600）", "白老牛特上カルビ（¥3,630）", "特選ステーキカット・白老牛厚切り赤身（¥3,850）", "熟成壺漬けカルビ（¥2,750）"]},
+  {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店", "must": ["北海道産白老牛シャトーブリアン", "北海道産白老牛ヒレ", "北海道産白老牛サーロイン ステーキカット", "白老牛厚切り赤身", "白老牛厚切りイチボ", "白老牛特上カルビ"]},
   {"n": ["手打蕎麦いちむら"], "note": "手打蕎麥，本地人推薦", "must": ["二八蕎麦 ¥950（せいろ・80% 蕎麦粉）", "鴨南蛮そば ¥2,500", "鴨葱せいろ ¥2,500", "牡蠣そば ¥2,500（冬季限定）", "野菜天ぷらそば ¥1,700"]},
   {"n": ["そば処おおはし"], "note": "手打蕎麥名店", "must": ["ごまそば（胡麻蕎麥）", "韃靼そば（山菜蕎麥）", "2色もり", "かきあげそば", "落葉キノコそば（季節限定）"]},
   {"n": ["Niseko Pizza"], "note": "Hirafu 人氣薄餅", "must": ["Signature thin & crispy wood-fired pizza（自家番茄醬 + 自製 mozzarella blend）", "自家製番茄醬（北海道新鮮番茄）", "甜點 pizza"]},
-  {"n": ["Ezo Seafood"], "note": "北海道中央市場每日直送海鮮", "must": ["うにの盆「うに」（一級）75g ¥27,500", "タラバガニの足（4本）¥22,000", "Edomae Sushi Collection ¥20,000（signature）", "Sashimi Omakase Platter ¥27,500", "Bluefin Tuna Sushi Tasting ¥24,000"]},
+  {"n": ["Ezo Seafood"], "note": "北海道中央市場每日直送海鮮（已轉外帶專門店）", "must": ["うにの盆「うに」（一級）75g ¥27,500", "タラバガニの足（4本）¥22,000", "Edomae Sushi Collection ¥20,000（signature）", "Sashimi Omakase Platter ¥27,500", "Bluefin Tuna Sushi Tasting ¥24,000"]},
   {"n": ["Rin"], "note": "木屋風家常日本料理，溫馨細店"},
   {"n": ["比羅夫坂"], "note": "Chalet Ivy 內，日式家常菜到創意 pizza"},
   {"n": ["Long Tan"], "note": "Hirafu 人氣亞洲菜", "must": ["上海わんたん（10個）", "小籠包", "ジャージャー麺"]},
@@ -618,10 +621,10 @@ const FEATURED = [
   {"n": ["玄天カフェ"], "note": "東南亞菜餐廳（非 cafe）"},
   {"n": ["Green Farm Deli Cafe Roaster"], "note": "早餐熱點，8:30 前到", "must": ["Green Farm Big Breakfast ¥2,400", "柚子オランデーズソースのエッグベネディクト ¥2,350", "Wagyu Wasabi Burger ¥2,650", "牛肉ラグーのボロネーゼ", "フィッシュ＆チップス ¥2,350"]},
   {"n": ["Taj Mahal"], "note": "印度菜 Halal，平價救星", "must": ["タージスペシャルチキン ¥2,640", "チキンティッカマサラ ¥2,904", "バターチキン ¥2,904", "プレーンナン ¥770／バターナン ¥990", "マサラチャイ ¥660／ラッシー ¥770／マンゴーラッシー ¥935", "lamb curries ¥2,530–¥4,125"]},
-  {"n": ["Wild Bills"], "note": "現場音樂，Niseko 夜生活代表", "status": "⚠️ 2025年3月火災燒毀，未見重開 — 暫時唔建議前往"},
-  {"n": ["Toshiro's Bar"], "note": "傳奇調酒師，世界級 whisky/gin"},
+  {"n": ["Wild Bills"], "note": "🔥 場地已燒毀 — 呢間可能已經唔應該喺推薦名單入面", "status": "⚠️ 2025年3月火災燒毀，未見重開 — 暫時唔建議前往"},
+  {"n": ["Toshiro's Bar"], "note": "傳奇調酒師，世界級 whisky/gin", "must": ["Signs（自製 SIGNATURE 調酒）", "日本高級 bar technique 調酒（Whisky / Gin）"]},
   {"n": ["Niseko Tap Room"], "note": "北海道手工啤酒"},
-  {"n": ["Ebisu tei"], "note": "老牌居酒屋，本地教練聚腳點"},
+  {"n": ["Ebisu tei"], "note": "老牌居酒屋，本地教練聚腳點", "must": ["おでん（大鍋で煮込む日本の冬の定番・肉巻・-roll cabbage・大根・煮卵など）", "新鮮な刺身（季節の sashimi）", "日本のハイ肉类（Japanese hot pot / hochpotch）"]},
   {"n": ["鳥松"], "note": "俱知安燒鳥老店", "must": ["焼き鳥各種（2本）", "焼き魚各種", "お茶漬け各種"]},
   {"n": ["回転寿司 羊蹄丸"], "note": "本地人迴轉壽司"},
   {"n": ["望羊荘"], "note": "俱知安老字號中華料理", "must": ["紅生姜のかき揚げ だし巻き玉子 茶碗蒸し チャーシューチーズ焼き ヤゲン唐揚げ"]}
