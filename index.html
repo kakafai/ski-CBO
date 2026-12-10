@@ -569,11 +569,13 @@ let currentRegion = 'niseko';
 let currentCat = 'restaurants';
 let cachedData = null;
 
-// 必食推介資料來源（官方網站／倶知安町官方飲食店指南）：
+// 必食推介資料來源（官方網站／倶知安町官方飲食店ガイド）：
 //   The Barn: https://nisekobarn.com
 //   KAMIMURA: https://h856800.gorp.jp
 //   鮨 花吉: https://niseko-hanayoshi.com/cuisine/
+//   Tozanken: https://nisekoaccommodation-berg.com/ramen-tozanken/
 //   Bang-Bang & Bang 2: https://nisekobangbang.com + menu PDFs (ippin/kushi/osusume/sashimi)
+//   成吉思汗のときわ: https://niseko-yoteizan.com/menu/
 //   手打蕎麦いちむら: http://www.niseko-ichimura.jp/menu_english.html
 //   そば処おおはし: https://www.niseko-ta.jp/resorts-eat/7609/
 //   Niseko Pizza: https://www.powderlife.com/blog/niseko-pizza/
@@ -597,11 +599,11 @@ const FEATURED = [
   {"n": ["The Barn"], "note": "No.1 必食！壁爐配北海道牛，冬天限定", "must": ["富良野和牛フィレ肉", "鹿肉のストリップロイン", "厚岸産牡蠣", "チョコレートフォンダン"]},
   {"n": ["KAMIMURA"], "note": "前米芝蓮一星，法日融合 fine dining", "must": ["シェフ・デギュスタシオンコース ¥19,800（6品）", "完熟のトマト・アイコのガスパチョ", "きゅうりのソルベ"]},
   {"n": ["鮨 花吉"], "note": "Niseko 町高分壽司店，慶祝首選", "must": ["花コース ¥16,500（旬のお刺身盛り合わせ・焼き魚・茶碗蒸し・花吉オリジナル海鮮サラダ・旬の握り6貫）", "雪コース ¥11,000（旬の握り10貫・茶碗蒸し・海鮮サラダ）", "握りコース ¥22,000（冬季）", "おまかせコース ¥33,000／年末年始 ¥38,500"]},
-  {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近"},
+  {"n": ["Tozanken"], "note": "旭川系豚骨拉麵，份量大，纜車站附近", "must": ["正油ラーメン（濃厚ダブルスープ：魚介＋豚骨・鶏ガラ）", "海鮮ラーメン（季節限定・北海道の魚介たっぷり）", "ジンギスカンラーメン（ラム肉入り）", "ジャンボラーメン（ライスはマスト）"]},
   {"n": ["Otsukisama"], "note": "濃味「惡魔拉麵」＋居酒屋小食，開到夜深"},
   {"n": ["Bang-Bang & Bang 2"], "note": "Hirafu 深夜拉麵名店", "must": ["備長炭燒鳥各種", "備長炭燒魚各種"]},
   {"n": ["ラーメンさんぱち"], "note": "札幌老字號味噌拉麵"},
-  {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店"},
+  {"n": ["成吉思汗のときわ"], "note": "俱知安成吉思汗烤羊肉名店", "must": ["厳選ヒレ・特選シャトーブリアン（白老牛 ¥9,900）", "北海道産白老牛ヒレ（¥6,600）", "白老牛特上カルビ（¥3,630）", "特選ステーキカット・白老牛厚切り赤身（¥3,850）", "熟成壺漬けカルビ（¥2,750）"]},
   {"n": ["手打蕎麦いちむら"], "note": "手打蕎麥，本地人推薦", "must": ["二八蕎麦 ¥950（せいろ・80% 蕎麦粉）", "鴨南蛮そば ¥2,500", "鴨葱せいろ ¥2,500", "牡蠣そば ¥2,500（冬季限定）", "野菜天ぷらそば ¥1,700"]},
   {"n": ["そば処おおはし"], "note": "手打蕎麥名店", "must": ["ごまそば（胡麻蕎麥）", "韃靼そば（山菜蕎麥）", "2色もり", "かきあげそば", "落葉キノコそば（季節限定）"]},
   {"n": ["Niseko Pizza"], "note": "Hirafu 人氣薄餅", "must": ["Signature thin & crispy wood-fired pizza（自家番茄醬 + 自製 mozzarella blend）", "自家製番茄醬（北海道新鮮番茄）", "甜點 pizza"]},
